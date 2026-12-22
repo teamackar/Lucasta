@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="80885ec8-3b4e-47b6-949f-b00d43144f40"></script>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></helmet>
+<header style="position:fixed;top:0;left:0;right:0;z-index:60;color:#EAE7E0;background:{{ bg }};transition:background .3s">
+  <div style="height:72px;padding:0 clamp(20px,3.4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Home.dc.html" aria-label="Lucasta home" style="flex:none;font:500 15px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:.38em">LUCASTA</a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Main" style="display:flex;align-items:center;gap:26px;margin-left:auto">
+        <sc-for list="{{ links }}" as="n" hint-placeholder-count="7">
+          <a href="{{ n.href }}" aria-current="{{ n.cur }}" style="font:400 14px/1 'Archivo',sans-serif;padding:8px 0;border-bottom:1px solid {{ n.line }}">{{ n.label }}</a>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <div style="flex:none;display:flex;align-items:center;gap:10px">
+      <a href="Contact.dc.html" style="font:500 13px/1 'Archivo',sans-serif;color:#111315;background:#EAE7E0;padding:13px 16px" style-hover="background:#C9C6BE">Visit a showroom</a>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ toggle }}" aria-expanded="{{ open }}" style="font:500 13px/1 'Archivo',sans-serif;color:#EAE7E0;background:transparent;border:1px solid rgba(234,231,224,.5);padding:12px 13px;cursor:pointer">{{ btn }}</button>
+      </sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Main" style="background:#111315;padding:8px clamp(20px,3.4vw,52px) 28px;max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box">
+      <sc-for list="{{ links }}" as="n" hint-placeholder-count="7">
+        <a href="{{ n.href }}" aria-current="{{ n.cur }}" style="display:block;padding:16px 0;border-bottom:1px solid rgba(234,231,224,.14);font:400 22px/1.1 'Archivo',sans-serif;font-stretch:108%">{{ n.label }}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":null,"default":""},"film":{"editor":null,"default":false}}'>
+const LINKS = [{"id": "windows", "label": "Windows", "href": "Windows.dc.html"}, {"id": "doors", "label": "Doors", "href": "Doors.dc.html"}, {"id": "facades", "label": "Facades and railings", "href": "Facades%20and%20Railings.dc.html"}, {"id": "glass", "label": "Interior glass", "href": "Interior%20Glass.dc.html"}, {"id": "performance", "label": "Performance", "href": "Performance.dc.html"}, {"id": "how", "label": "How it works", "href": "How%20It%20Works.dc.html"}, {"id": "about", "label": "About", "href": "About.dc.html"}];
+class Component extends DCLogic {
+  state = { w: window.innerWidth, open: false, solid: false };
+  componentDidMount(){
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    // Clear over the opening picture, solid once the page underneath can be light.
+    this.onScroll = () => {
+      const end = this.props.film ? document.getElementById('after-film') : null;
+      const solid = this.props.film ? !!end && end.getBoundingClientRect().top < 72 : window.scrollY > 40;
+      if (solid !== this.state.solid) this.setState({ solid });
+    };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+  componentWillUnmount(){
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals(){
+    const wide = this.state.w >= 1180, open = !wide && this.state.open;
+    return {
+      wide, narrow: !wide, open, btn: open ? 'Close' : 'Menu',
+      toggle: () => this.setState({ open: !this.state.open }),
+      bg: open || this.state.solid ? '#111315' : 'linear-gradient(180deg,rgba(12,13,14,.88),rgba(12,13,14,0))',
+      links: LINKS.map(l => ({ ...l, cur: l.id === this.props.current ? 'page' : undefined, line: l.id === this.props.current ? '#EAE7E0' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

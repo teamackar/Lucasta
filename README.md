@@ -5,20 +5,44 @@ Anything left out is listed below.
 
 ## Contents
 
+- `About.dc.html`
+- `Contact.dc.html`
+- `Doors.dc.html`
+- `Facades and Railings.dc.html`
+- `Home.dc.html`
+- `How It Works.dc.html`
+- `Interior Glass.dc.html`
+- `Lucasta Scroll Story v2.dc.html`
 - `Lucasta Scroll Story.dc.html`
 - `Lucasta Website v2.dc.html`
 - `Lucasta Website.dc.html`
+- `Performance.dc.html`
+- `SiteFooter.dc.html`
+- `SiteHeader.dc.html`
+- `Windows.dc.html`
 - `image-slot.js`
 - `media/act1-hillside.mp4`
 - `media/act1-poster.jpg`
 - `media/act2-dusk.mp4`
 - `media/act2-poster.jpg`
+- `media/doors-2.jpg`
+- `media/doors-3.jpg`
+- `media/facades-3.jpg`
+- `media/main-doors.jpg`
+- `media/main-facades.jpg`
+- `media/main-fluted.jpg`
+- `media/main-partitions.jpg`
+- `media/main-railings.jpg`
+- `media/main-windows.jpg`
+- `media/place-home.jpg`
+- `media/place-work.jpg`
 - `media/thumb-doors.jpg`
 - `media/thumb-facades.jpg`
 - `media/thumb-fluted.jpg`
 - `media/thumb-partitions.jpg`
 - `media/thumb-railings.jpg`
 - `media/thumb-windows.jpg`
+- `media/windows-2.jpg`
 - `support.js`
 - `_runtime/` — what runs the pages in a browser; not part of the design
 
