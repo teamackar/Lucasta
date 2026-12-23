@@ -22,6 +22,10 @@ Anything left out is listed below.
 - `SiteFooter.dc.html`
 - `SiteHeader.dc.html`
 - `Windows.dc.html`
+- `animations/door-folding.svg`
+- `animations/door-hinged.svg`
+- `animations/door-lift-and-slide.svg`
+- `animations/door-pivot.svg`
 - `image-slot.js`
 - `media/act1-hillside.mp4`
 - `media/act1-poster.jpg`
@@ -47,6 +51,20 @@ Anything left out is listed below.
 - `media/windows-2.jpg`
 - `support.js`
 - `_runtime/` — what runs the pages in a browser; not part of the design
+
+## Door animations
+
+`animations/` holds the four door plans as standalone animated SVGs — the source copies,
+with their content credentials intact.
+
+`Doors.dc.html` does not link to them; it inlines a copy of each (without the C2PA
+metadata block) into the matching card. That is deliberate: the drawings only animate
+while their card is hovered, and CSS cannot reach inside an `<img>`, so the SVG has to
+be part of the page. Play and pause are CSS; a small script in the page head rewinds a
+door to shut when the pointer leaves, so each hover starts from closed.
+
+To change a drawing, edit it in `animations/`, then paste the new `<svg>` over the old
+one in the matching card in `Doors.dc.html`, keeping its `style` and `aria-label`.
 
 ## Viewing
 
