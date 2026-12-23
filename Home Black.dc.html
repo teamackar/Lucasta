@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="80885ec8-3b4e-47b6-949f-b00d43144f40"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Lucasta | Beyond the frame (black)</title>
+<meta name="description" content="Slim windows, doors, facades, railings and interior glass. Showrooms in Raipur, Bilaspur and Jagdalpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:auto}
+body{margin:0;background:#111315;color:#EAE7E0;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#EAE7E0;text-decoration:none}
+a:hover{color:#A8A59D}
+::selection{background:#EAE7E0;color:#111315}
+[data-ch]{opacity:0;will-change:opacity,transform}
+details summary::-webkit-details-marker{display:none}
+details summary{list-style:none;cursor:pointer}
+details[open] .lcPlus{transform:rotate(45deg)}
+a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.lcCue{animation:none!important}}
+@media (max-width:899px){.lcScrim{background:linear-gradient(0deg,rgba(12,13,14,.94) 0%,rgba(12,13,14,.8) 48%,rgba(12,13,14,.45) 70%,rgba(12,13,14,0) 90%)!important}}
+@keyframes lcCue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+/* Lucasta link + button styles.
+   These live in a stylesheet (not only in inline style attributes) so the
+   logo, the header CTA and the other links keep their type and colour even
+   if a build step strips static inline styles. */
+.lc-logo{flex:none;font:500 15px/1 'Archivo',sans-serif !important;font-stretch:125% !important;letter-spacing:.38em !important;color:#EAE7E0 !important;text-decoration:none}
+.lc-cta{display:inline-block;font:500 13px/1 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 16px !important;text-decoration:none}
+.lc-cta:hover{background:#C9C6BE !important}
+.lc-navlink{font:400 14px/1 'Archivo',sans-serif !important;padding:8px 0 !important;text-decoration:none}
+.lc-navlink-m{display:block;font:400 22px/1.1 'Archivo',sans-serif !important;font-stretch:108% !important;padding:16px 0 !important;border-bottom:1px solid rgba(234,231,224,.14) !important;text-decoration:none}
+.lc-menubtn{font:500 13px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;background:transparent !important;border:1px solid rgba(234,231,224,.5) !important;padding:12px 13px !important;cursor:pointer}
+.lc-textlink{font:500 15px/1.3 'Archivo',sans-serif !important;padding:4px 0 !important;border-bottom:1px solid currentColor !important;text-decoration:none}
+.lc-btn-solid{font:500 14px/1 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:17px 22px !important;text-decoration:none}
+.lc-btn-solid:hover{background:#C9C6BE !important;color:#111315 !important}
+.lc-btn-outline{font:500 14px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;padding:16px 22px !important;border:1px solid rgba(234,231,224,.6) !important;text-decoration:none}
+.lc-btn-outline:hover{background:#202427 !important}
+.lc-btn-hero{display:flex;align-items:center;gap:12px;font:500 13px/1 'Archivo',sans-serif !important;letter-spacing:.04em !important;color:#111315 !important;background:#EAE7E0 !important;padding:16px 22px !important;text-decoration:none}
+.lc-btn-hero:hover{background:#A8A59D !important;color:#111315 !important}
+.lc-btn-invert{font:500 15px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;background:#111315 !important;padding:18px 24px !important;text-decoration:none}
+.lc-btn-invert:hover{background:#2e3336 !important}
+.lc-btn-block{display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:28px clamp(24px,3vw,40px) !important;text-decoration:none}
+.lc-btn-block:hover{background:#C9C6BE !important;color:#111315 !important}
+.lc-btn-block-outline{display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif !important;box-shadow:inset 0 0 0 1px rgba(234,231,224,.5) !important;padding:28px clamp(24px,3vw,40px) !important;text-decoration:none}
+.lc-btn-block-outline:hover{background:#16191b !important}
+.lc-footlink{font:400 15px/1.35 'Archivo',sans-serif !important;color:#C9C6BE !important;text-decoration:none}
+.lc-footlink:hover{color:#fff !important}
+.lc-contactlink{font:400 17px/1.2 'Archivo',sans-serif !important;text-decoration:none}
+.lc-toggle{height:50px !important;padding:0 22px !important;border:0 !important;cursor:pointer;font:500 15px/1 'Archivo',sans-serif !important}
+.lc-nextlink{display:block;border-top:1px solid rgba(234,231,224,.16) !important;background:#0c0d0e !important;text-decoration:none}
+.lc-nextlink:hover{background:#16191b !important}
+.lc-listlink{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0 !important;border-bottom:1px solid rgba(17,19,21,.18) !important;text-decoration:none}
+.lc-listlink:hover{color:#5b6266 !important}
+.lc-cta-sm{font:500 12px/1 'Archivo',sans-serif !important;letter-spacing:.06em !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 18px !important;text-decoration:none}
+.lc-cta-sm:hover{background:#A8A59D !important;color:#111315 !important}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="background:#111315;color:#EAE7E0;overflow-x:clip">
+
+<dc-import name="SiteHeader" current="home" film="{{ true }}" hint-size="100%,72px"></dc-import>
+
+<!-- ACT I — golden hour: outside in -->
+<section id="top" ref="{{ a1Ref }}" data-screen-label="Act I — golden hour" style="position:relative;height:{{ act1H }}">
+  <div style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#0c0d0e">
+    <video ref="{{ v1Ref }}" src="media/act1-hillside.mp4" poster="media/act1-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+    <div class="lcScrim" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,13,14,.82) 0%,rgba(12,13,14,.45) 38%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,0) 34%)"></div>
+
+    <!-- hero -->
+    <div data-ch="1" data-from="-1" data-to="0.105" style="position:absolute;left:clamp(20px,5vw,80px);right:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);display:flex;flex-direction:column;gap:clamp(18px,2.6vh,28px);max-width:820px">
+      <h1 style="margin:0;font:300 clamp(52px,8vw,136px)/.9 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Beyond<br>the frame.</h1>
+      <p style="margin:0;max-width:440px;font:400 clamp(15px,1.2vw,18px)/1.55 'Archivo',sans-serif;color:#EAE7E0">You don't live with a window. You live with the light, the air and the quiet it lets in. Walk through one house and see where they come from.</p>
+      <span style="display:flex;align-items:center;gap:12px;font:500 12px/1 'Archivo',sans-serif;letter-spacing:.08em;color:#EAE7E0">SCROLL TO STEP INSIDE <span class="lcCue" style="display:inline-block;animation:lcCue 1.8s ease-in-out infinite">↓</span></span>
+    </div>
+
+    <!-- chapters -->
+    <div data-ch="1" data-from="0.14" data-to="0.28" style="position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Facade<br>systems</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">The whole elevation, in daylight.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">When one side of the building faces the view, let all of it be glass. Curtain wall and structural glazing run large panes from floor to floor, so the rooms behind are lit from edge to edge.</p>
+      <a class="lc-textlink" href="Facades%20and%20Railings.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Facades →</a>
+    </div>
+
+    <div data-ch="1" data-from="0.30" data-to="0.44" style="position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Glass<br>railings</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">Keep the edge. Lose the bars.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">A solid parapet cuts the view at exactly the height you sit. Glass balustrades, frameless or held by slim posts, guard the drop and leave the view alone.</p>
+      <a class="lc-textlink" href="Facades%20and%20Railings.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Railings →</a>
+    </div>
+
+    <div data-ch="1" data-from="0.46" data-to="0.62" style="position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Sliding<br>doors</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">A wall, until you want it open.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">Lift &amp; slide panels rise off their seals to glide, then settle back down to close tight. Folding, pivot and hinged doors take the openings a slider can't.</p>
+      <a class="lc-textlink" href="Doors.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">All doors →</a>
+    </div>
+
+    <div data-ch="1" data-from="0.64" data-to="0.78" style="position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Glass<br>partitions</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">Two rooms. One daylight.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">Slim black frames give the study a door and the dining room an edge, without leaving either one in the dark.</p>
+      <a class="lc-textlink" href="Interior%20Glass.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Interior glass →</a>
+    </div>
+
+    <div data-ch="1" data-from="0.82" data-to="2" style="position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Fluted<br>glass</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">Let the light in. Keep the detail out.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">Fluted glass turns people and furniture into soft shapes. Frosted hides more, clear hides nothing. Choose one for each opening.</p>
+      <a class="lc-textlink" href="Interior%20Glass.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Compare the glass →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEPARATOR between the two films -->
+<section data-screen-label="Between the films" style="background:#111315">
+  <div style="max-width:1360px;margin:0 auto;padding:clamp(96px,11vw,170px) clamp(20px,5vw,64px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+      <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">One house,<br>all day long</h2>
+      <p style="margin:0;max-width:400px;font:400 17px/1.55 'Archivo',sans-serif;color:#C9C6BE">The sun moves and the rooms change with it. Good windows and doors keep up.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;padding:10px;background:#26292c">
+    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#7f9cae 0%,#b9c4c2 48%,#e6cfae 100%);color:#111315">
+      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Morning</h3>
+      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Open the casements early and let the cool air run through the house.</p>
+    </div>
+    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#3f78a3 0%,#79a6c0 55%,#c3d5d8 100%);color:#111315">
+      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Afternoon</h3>
+      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Close up. Low-E glass lets the daylight in and turns much of the heat away.</p>
+    </div>
+    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#141d2e 0%,#3b3a52 46%,#a8603f 100%);color:#ffffff">
+      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Evening</h3>
+      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Slide the doors back. The terrace is the best room in the house again.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT II — dusk: windows, sliders, one system -->
+<section ref="{{ a2Ref }}" data-screen-label="Act II — dusk" style="position:relative;height:{{ act2H }}">
+  <div style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#0c0d0e">
+    <video ref="{{ v2Ref }}" src="media/act2-dusk.mp4" poster="media/act2-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+    <div class="lcScrim" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(12,13,14,.82) 0%,rgba(12,13,14,.45) 38%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,0) 34%)"></div>
+
+    <div data-ch="2" data-from="-1" data-to="0.26" style="position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">System<br>windows</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">Four ways to open. One slim look.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">Casement seals tight and swings fully open. Sliding saves space. Tilt &amp; turn airs a room without swinging wide. Fixed simply holds the view. Mix them room by room.</p>
+      <a class="lc-textlink" href="Windows.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">All windows →</a>
+    </div>
+
+    <div data-ch="2" data-from="0.32" data-to="0.62" style="position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Indoor,<br>outdoor</h2>
+      <p style="margin:0;font:400 clamp(19px,1.6vw,24px)/1.3 'Archivo',sans-serif;font-stretch:105%">Dinner for six, or for sixteen.</p>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">Floor-to-ceiling panels slide aside and the living room carries on to the terrace. Close them and you still have the view.</p>
+      <a class="lc-textlink" href="Doors.dc.html" style="align-self:flex-start;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">All doors →</a>
+    </div>
+
+    <div data-ch="2" data-from="0.70" data-to="2" style="position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(620px,calc(100% - 40px));display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font:300 clamp(40px,5.2vw,84px)/.95 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Every opening.<br>One system.</h2>
+      <p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif;color:#C9C6BE">One team plans the windows, doors, railings, facades and interior glass together, so frames, finishes and handles match from the front door to the top floor.</p>
+      <a class="lc-btn-hero" href="Contact.dc.html" style="align-self:start;display:flex;align-items:center;gap:12px;font:500 13px/1 'Archivo',sans-serif;letter-spacing:.04em;color:#111315;background:#EAE7E0;padding:16px 22px" style-hover="background:#A8A59D;color:#111315">Visit a showroom <span>→</span></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- COLLECTION: the names are the menu, the picture follows -->
+<section id="after-film" data-screen-label="Collection" style="position:relative;background:#0c0d0e">
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;height:100vh;min-height:680px;overflow:hidden">
+      <sc-for list="{{ layers }}" as="p" hint-placeholder-count="18">
+        <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></sc-if><sc-if value="{{ p.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ p.vid }}" poster="{{ p.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></video></sc-if>
+      </sc-for>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,.34) 42%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.86) 0%,rgba(12,13,14,.5) 26%,rgba(12,13,14,0) 48%)"></div>
+      <div style="position:absolute;inset:0;padding:110px clamp(20px,5vw,80px) clamp(48px,8vh,84px);display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+        <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">The Lucasta collection</h2>
+        <ul style="list-style:none;margin:0;padding:0">
+          <sc-for list="{{ items }}" as="c" hint-placeholder-count="6">
+            <li><a href="{{ c.href }}" onMouseEnter="{{ c.pick }}" onFocus="{{ c.pick }}" style="display:block;padding:.07em 0;font:300 clamp(40px,min(6vw,10.4vh),104px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.025em;transition:color .35s;color:{{ c.ink }}">{{ c.name }}</a></li>
+          </sc-for>
+        </ul>
+        <div style="flex:none;width:min(400px,30vw);display:flex;flex-direction:column;gap:20px">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ shots }}" as="s" hint-placeholder-count="3">
+              <button type="button" onClick="{{ s.show }}" onMouseEnter="{{ s.show }}" aria-label="{{ s.label }}" aria-pressed="{{ s.on }}" style="padding:0;border:2px solid {{ s.line }};background:#16191b;cursor:pointer;aspect-ratio:4 / 3;overflow:hidden"><sc-if value="{{ s.img }}" hint-placeholder-val="{{ true }}"><img src="{{ s.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ s.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ s.vid }}" poster="{{ s.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></button>
+            </sc-for>
+          </div>
+          <p style="margin:0;min-height:84px;font:400 20px/1.4 'Archivo',sans-serif">{{ cur.line }}</p>
+          <a class="lc-btn-solid" href="{{ cur.href }}" style="align-self:flex-start;font:500 14px/1 'Archivo',sans-serif;color:#111315;background:#EAE7E0;padding:17px 22px" style-hover="background:#C9C6BE">{{ cur.cta }}</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:72px 0 80px">
+      <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase;padding:0 20px 28px">The collection</h2>
+      <ul style="list-style:none;margin:0;padding:0 20px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px">
+        <sc-for list="{{ items }}" as="c" hint-placeholder-count="6">
+          <li style="flex:none;width:min(78vw,420px);scroll-snap-align:start"><a href="{{ c.href }}" style="position:relative;display:block;aspect-ratio:3 / 3.7;overflow:hidden;background:#16191b">
+            <img src="{{ c.poster }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,14,.92) 0%,rgba(12,13,14,0) 62%)"></span>
+            <span style="position:absolute;left:20px;right:20px;bottom:22px;display:flex;flex-direction:column;gap:10px"><span style="font:300 36px/1 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em">{{ c.name }}</span><span style="font:400 16px/1.45 'Archivo',sans-serif;color:#DAD7CF">{{ c.line }}</span></span>
+          </a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+              <sc-for list="{{ c.extra }}" as="x" hint-placeholder-count="2"><div style="aspect-ratio:4 / 3;overflow:hidden;background:#16191b"><sc-if value="{{ x.img }}" hint-placeholder-val="{{ true }}"><img src="{{ x.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ x.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ x.vid }}" poster="{{ x.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></div></sc-for>
+            </div>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+  </sc-if>
+</section>
+
+<!-- PLACES -->
+<section data-screen-label="Where it goes" style="background:#000000;color:#EAE7E0">
+  <div style="max-width:1360px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+      <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Made for<br>how you live</h2>
+      <p style="margin:0;max-width:400px;font:400 17px/1.55 'Archivo',sans-serif;color:#C9C6BE">The same windows, doors and glass, planned around the people inside.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px 20px">
+      <figure style="margin:0;display:flex;flex-direction:column;gap:16px">
+        <img src="media/place-home.jpg" alt="A dining room with folding glass doors open to a courtyard" loading="lazy" style="width:100%;aspect-ratio:5 / 4;object-fit:cover;display:block">
+        <figcaption style="display:flex;flex-direction:column;gap:6px"><span style="font:400 26px/1.15 'Archivo',sans-serif;font-stretch:108%">At home</span><span style="max-width:440px;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Dining that spills into the courtyard. Bedrooms that stay quiet. A balcony with nothing between you and the view.</span><a class="lc-textlink" href="Doors.dc.html" style="align-self:flex-start;color:#EAE7E0;margin-top:8px;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Doors for homes →</a></figcaption>
+      </figure>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:16px">
+        <img src="media/place-work.jpg" alt="An office building with a glass curtain wall" loading="lazy" style="width:100%;aspect-ratio:5 / 4;object-fit:cover;display:block">
+        <figcaption style="display:flex;flex-direction:column;gap:6px"><span style="font:400 26px/1.15 'Archivo',sans-serif;font-stretch:108%">At work</span><span style="max-width:440px;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Daylight right across the floor, cabins that close without closing in, and a frontage people remember.</span><a class="lc-textlink" href="Facades%20and%20Railings.dc.html" style="align-self:flex-start;color:#EAE7E0;margin-top:8px;font:500 15px/1.3 'Archivo',sans-serif;padding:4px 0;border-bottom:1px solid currentColor">Facades for workplaces →</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" cta="{{ true }}" hint-size="100%,900px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"act1Screens":{"editor":"int","default":7,"min":3,"max":14,"tsType":"number","section":"Scroll"},"act2Screens":{"editor":"int","default":5,"min":3,"max":12,"tsType":"number","section":"Scroll"}}'>
+// Scroll position → video time. Each pair is [scroll progress 0–1, seconds].
+const KEYS = {
+  1: [[0, 0], [0.08, 0], [1, 9.96]],
+  2: [[0, 0], [0.94, 9.96], [1, 9.96]]
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const lerpKeys = (k, p) => {
+  for (let i = 1; i < k.length; i++) {
+    if (p <= k[i][0]) { const [p0, t0] = k[i - 1], [p1, t1] = k[i]; return t0 + (t1 - t0) * (p1 === p0 ? 1 : (p - p0) / (p1 - p0)); }
+  }
+  return k[k.length - 1][1];
+};
+
+const ITEMS = [
+  { name: 'Windows', href: 'Windows.dc.html', more: [{ img: 'media/main-windows.jpg' }, { img: 'media/windows-2.jpg' }, { img: 'media/thumb-windows.jpg' }], poster: 'media/main-windows.jpg', line: 'Slim frames around the largest pane the wall allows.', cta: 'See windows' },
+  { name: 'Doors', href: 'Doors.dc.html', more: [{ img: 'media/main-doors.jpg' }, { img: 'media/doors-2.jpg' }, { img: 'media/doors-3.jpg' }], poster: 'media/main-doors.jpg', line: 'Slide it, fold it, pivot it. The wall gets out of the way.', cta: 'See doors' },
+  { name: 'Facades', href: 'Facades%20and%20Railings.dc.html', more: [{ img: 'media/main-facades.jpg' }, { img: 'media/facades-3.jpg' }, { img: 'media/thumb-facades.jpg' }], poster: 'media/main-facades.jpg', line: 'A whole elevation drawn in glass and thin dark lines.', cta: 'See facades' },
+  { name: 'Railings', href: 'Facades%20and%20Railings.dc.html', more: [{ img: 'media/main-railings.jpg' }, { img: 'media/thumb-railings.jpg' }, { vid: 'media/act1-hillside.mp4#t=2.5', poster: 'media/thumb-railings.jpg' }], poster: 'media/main-railings.jpg', line: 'An edge you can lean on and look straight through.', cta: 'See railings' },
+  { name: 'Partitions', href: 'Interior%20Glass.dc.html', more: [{ img: 'media/main-partitions.jpg' }, { img: 'media/thumb-partitions.jpg' }, { vid: 'media/act1-hillside.mp4#t=7.6', poster: 'media/thumb-partitions.jpg' }], poster: 'media/main-partitions.jpg', line: 'Rooms drawn with a fine black line, and lit from both sides.', cta: 'See partitions' },
+  { name: 'Fluted glass', href: 'Interior%20Glass.dc.html', more: [{ img: 'media/main-fluted.jpg' }, { img: 'media/thumb-fluted.jpg' }, { vid: 'media/act1-hillside.mp4#t=9.8', poster: 'media/thumb-fluted.jpg' }], poster: 'media/main-fluted.jpg', line: 'Light with a texture. Everything behind it goes soft.', cta: 'See glass finishes' }
+];
+
+class Component extends DCLogic {
+  state = { w: window.innerWidth, pick: 0, shot: 0 };
+  rootRef = React.createRef();
+  a1Ref = React.createRef(); a2Ref = React.createRef(); v1Ref = React.createRef(); v2Ref = React.createRef();
+
+  componentDidMount(){
+    const root = this.rootRef.current;
+    this.acts = { 1: { sec: this.a1Ref.current, vid: this.v1Ref.current, cur: 0 }, 2: { sec: this.a2Ref.current, vid: this.v2Ref.current, cur: 0 } };
+    Object.keys(this.acts).forEach(id => {
+      const a = this.acts[id], v = a.vid;
+      a.chs = Array.from(root.querySelectorAll(`[data-ch="${id}"]`)).map(el => ({ el, from: +el.dataset.from, to: +el.dataset.to }));
+      if (!v) return;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('muted', '');
+      // Some browsers only paint a paused video after one play() call; without it
+      // the film composites black. Run it on whatever source the element ends up with.
+      const warm = () => { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
+      // Load the whole clip into memory so scrubbing never waits on the network.
+      const src = v.currentSrc || v.src;
+      fetch(src).then(r => r.ok ? r.blob() : null).then(b => {
+        if (!b) return;
+        const url = URL.createObjectURL(b); a.blobUrl = url;
+        // load() aborts the warm-up play below, so run it again once the blob is ready.
+        v.addEventListener('loadeddata', warm, { once: true });
+        v.src = url; v.load();
+      }).catch(() => {});
+      warm();
+    });
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onClick = e => {
+      const t = e.target.closest && e.target.closest('[data-jump]'); if (!t) return;
+      const [id, p] = t.dataset.jump.split(':'); const a = this.acts[id]; if (!a || !a.sec) return;
+      e.preventDefault();
+      const span = a.sec.offsetHeight - window.innerHeight;
+      const top = a.sec.getBoundingClientRect().top + window.scrollY + span * +p;
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(top - window.scrollY) > window.innerHeight * 12 ? 'auto' : 'smooth' });
+    };
+    root.addEventListener('click', this.onClick);
+    this.tick = () => { this.frame(); this.raf = requestAnimationFrame(this.tick); };
+    this.raf = requestAnimationFrame(this.tick);
+    setTimeout(() => this.reveal(), 80);
+  }
+  componentWillUnmount(){
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('resize', this.onResize);
+    if (this.rootRef.current) this.rootRef.current.removeEventListener('click', this.onClick);
+    if (this.io) this.io.disconnect();
+    Object.values(this.acts || {}).forEach(a => a.blobUrl && URL.revokeObjectURL(a.blobUrl));
+  }
+  frame(){
+    const vh = window.innerHeight; 
+    Object.keys(this.acts).forEach(id => {
+      const a = this.acts[id]; if (!a.sec) return;
+      const r = a.sec.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      const span = Math.max(1, a.sec.offsetHeight - vh);
+      const p = clamp(-r.top / span, 0, 1);
+      const target = lerpKeys(KEYS[id], p);
+      a.cur += (target - a.cur) * 0.2;
+      if (Math.abs(target - a.cur) < 0.002) a.cur = target;
+      const v = a.vid;
+      if (v && v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - a.cur) > 1 / 60) {
+        try { v.currentTime = a.cur; } catch (e) {}
+      }
+      const e = 0.025;
+      a.chs.forEach(c => {
+        const inn = c.from <= 0 ? 1 : smooth(c.from - e, c.from + e, p);
+        const out = c.to >= 1 ? 1 : 1 - smooth(c.to - e, c.to + e, p);
+        const o = Math.min(inn, out);
+        c.el.style.opacity = o.toFixed(3);
+        c.el.style.transform = `translateY(${((1 - inn) * 28 - (1 - out) * 28).toFixed(1)}px)`;
+        c.el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
+        c.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      });
+    });
+  }
+  reveal(){
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'none'; this.io.unobserve(e.target); }
+    }), { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    this.rootRef.current.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.style.transition = 'opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1)';
+      el.style.opacity = 0; el.style.transform = 'translateY(28px)';
+      this.io.observe(el);
+    });
+  }
+  renderVals(){
+    const p = this.props;
+    return {
+      rootRef: this.rootRef,
+      a1Ref: this.a1Ref, a2Ref: this.a2Ref, v1Ref: this.v1Ref, v2Ref: this.v2Ref,
+      isDesktop: this.state.w >= 900, isPhone: this.state.w < 900,
+      items: ITEMS.map((c, i) => ({ ...c, extra: c.more.slice(1), op: i === this.state.pick ? 1 : 0, ink: i === this.state.pick ? '#EAE7E0' : 'rgba(234,231,224,.62)', pick: () => i !== this.state.pick && this.setState({ pick: i, shot: 0 }) })),
+      cur: ITEMS[this.state.pick],
+      shots: ITEMS[this.state.pick].more.map((s, i) => ({ ...s, on: i === this.state.shot, label: `Show picture ${i + 1} of ${ITEMS[this.state.pick].name}`, line: i === this.state.shot ? '#EAE7E0' : 'rgba(234,231,224,.35)', show: () => this.setState({ shot: i }) })),
+      layers: ITEMS.flatMap((c, i) => c.more.map((s, k) => ({ ...s, op: i === this.state.pick && k === this.state.shot ? 1 : 0 }))),
+      act1H: ((p.act1Screens ?? 7) * 100) + 'vh',
+      act2H: ((p.act2Screens ?? 5) * 100) + 'vh'
+    };
+  }
+}
+</script>
+</body>
+</html>

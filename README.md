@@ -9,6 +9,8 @@ Anything left out is listed below.
 - `Contact.dc.html`
 - `Doors.dc.html`
 - `Facades and Railings.dc.html`
+- `Home Black.dc.html`
+- `Home Dark Grey.dc.html`
 - `Home.dc.html`
 - `How It Works.dc.html`
 - `Interior Glass.dc.html`

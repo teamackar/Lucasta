@@ -464,15 +464,19 @@ class Component extends DCLogic {
       if (!v) return;
       v.muted = true; v.defaultMuted = true; v.playsInline = true;
       v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('muted', '');
+      // Some browsers only paint a paused video after one play() call; without it
+      // the film composites black. Run it on whatever source the element ends up with.
+      const warm = () => { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
       // Load the whole clip into memory so scrubbing never waits on the network.
       const src = v.currentSrc || v.src;
       fetch(src).then(r => r.ok ? r.blob() : null).then(b => {
         if (!b) return;
         const url = URL.createObjectURL(b); a.blobUrl = url;
+        // load() aborts the warm-up play below, so run it again once the blob is ready.
+        v.addEventListener('loadeddata', warm, { once: true });
         v.src = url; v.load();
       }).catch(() => {});
-      // Some mobile browsers only paint seeks after one play() call.
-      const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {});
+      warm();
     });
     this.onResize = () => this.setState({ w: window.innerWidth });
     window.addEventListener('resize', this.onResize);
