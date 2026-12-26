@@ -451,6 +451,12 @@ const TALL_SCREEN = '(max-width: 900px) and (orientation: portrait)';
 const CHAPTERS = { 1: 6, 2: 3 };
 const STEP_W = 900;
 const stepped = () => window.innerWidth < STEP_W;
+// The film runs 35% quicker on a phone, so a topic's stretch is 1.23s in Act I
+// rather than 1.66s. SETTLE, the window in which a second swipe is ignored
+// while the page is still moving to the topic you just asked for, is cut by the
+// same third, so it stays the same share of a stretch as it was.
+const PHONE_RATE = 1.35;
+const SETTLE = Math.round(700 / PHONE_RATE);
 const wantsTall = () => window.matchMedia(TALL_SCREEN).matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -535,26 +541,31 @@ class Component extends DCLogic {
         i = clamp(i, 0, a.stops - 1);
         const span = Math.max(1, a.sec.offsetHeight - window.innerHeight);
         const top = a.sec.getBoundingClientRect().top + window.scrollY + span * (i / Math.max(1, a.stops - 1));
-        a.step = i; a.busy = true;
+        // A step is by definition going forward. Say so, because the page's own
+        // scrolling is not counted when the direction is read off the scroll
+        // position, and without this the film would stay frozen after you
+        // turned round and swiped down again.
+        a.step = i; a.busy = true; this.dir = 1;
         clearTimeout(a.settle);
-        a.settle = setTimeout(() => { a.busy = false; }, 700);
+        a.settle = setTimeout(() => { a.busy = false; }, SETTLE);
         window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       };
       const pinned = () => {
         const r = a.sec.getBoundingClientRect();
         return r.top <= 1 && r.bottom >= window.innerHeight - 1;
       };
-      // At either end of an act the gesture is left alone, so the page carries
-      // on out of the film exactly the way it always did.
-      const canStep = dir => a.step + dir >= 0 && a.step + dir <= a.stops - 1;
+      // Only going down is taken over. Scrolling back up is left entirely
+      // alone - no stepping, no snapping, the film holds its frame - so the act
+      // behaves like any other part of the page on the way back. And at the
+      // bottom of an act the gesture is let through, the way it always was.
+      const canStep = () => a.step + 1 <= a.stops - 1;
       a.onWheel = e => {
         if (!stepped() || !pinned()) return;
-        const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
-        if (!dir) return;
+        if (e.deltaY <= 0) return;                                      // going up
         if (a.busy) { if (e.cancelable) e.preventDefault(); return; }   // mid-move
-        if (!canStep(dir)) return;
+        if (!canStep()) return;
         if (e.cancelable) e.preventDefault();
-        a.goto(a.step + dir);
+        a.goto(a.step + 1);
       };
       a.onTouchStart = e => { a.touch = e.touches[0].clientY; a.gest = null; };
       // The direction is settled on the first few pixels of the swipe, because
@@ -564,12 +575,11 @@ class Component extends DCLogic {
         const dy = a.touch - e.touches[0].clientY;       // positive: swiping up, going forward
         if (a.gest === null) {
           if (Math.abs(dy) < 8) return;
-          const dir = dy > 0 ? 1 : -1;
-          a.gest = a.busy ? 'hold' : canStep(dir) ? dir : 'page';
+          a.gest = dy < 0 ? 'page' : a.busy ? 'hold' : canStep() ? 'step' : 'page';
         }
         if (a.gest === 'page') return;
         if (e.cancelable) e.preventDefault();
-        if (a.gest !== 'hold' && !a.busy && Math.abs(dy) > 28) { a.goto(a.step + a.gest); a.gest = 'hold'; }
+        if (a.gest === 'step' && !a.busy && Math.abs(dy) > 28) { a.goto(a.step + 1); a.gest = 'hold'; }
       };
       a.onTouchEnd = () => { a.touch = null; a.gest = null; };
       a.sec.addEventListener('wheel', a.onWheel, { passive: false });
@@ -662,6 +672,12 @@ class Component extends DCLogic {
     const vh = window.innerHeight;
     const st = stepped();
     if (this.mode !== st) { this.mode = st; this.setMode(st); }
+    // Which way the reader is going. A move the page made itself does not
+    // count, or a snap that nudges the scroll back a few pixels would read as
+    // going up and freeze the film mid-step.
+    const y = window.scrollY, dy = y - (this.lastY == null ? y : this.lastY);
+    this.lastY = y;
+    if (dy && !Object.values(this.acts).some(a => a.busy)) this.dir = dy > 0 ? 1 : -1;
     Object.keys(this.acts).forEach(id => {
       const a = this.acts[id]; if (!a.sec) return;
       const r = a.sec.getBoundingClientRect();
@@ -693,16 +709,26 @@ class Component extends DCLogic {
   stepFrame(a, p, r){
     const n = Math.max(1, a.stops - 1), near = Math.round(p * n);
     const pinned = r.top <= 1 && r.bottom >= window.innerHeight - 1;
+    const v = a.vid;
+    if (this.dir < 0) {
+      // Going back up: the film freezes where it is and nothing holds the
+      // scroll, so the act reads as an ordinary tall page. Only the captions
+      // keep up with where you are. Clearing stopAt is what lets the film pick
+      // the topic up again the moment you turn round and go down.
+      if (v && !v.paused) v.pause();
+      a.stopAt = null;
+      if (a.step !== near) { a.step = near; this.paint(a, false); }
+      return;
+    }
     // A fling that carries into the film is pulled onto the nearest topic
     // rather than racing through all of them.
     if (pinned && !a.busy && a.touch == null && Math.abs(p * n - near) > 0.02) a.goto(near);
     else if (!a.busy && a.step !== near) a.step = near;
     if (a.shown !== a.step) this.paint(a);
-    else if (a.stopAt == null) this.playStep(a);     // the film was not loaded yet
-    const v = a.vid;
+    else if (a.stopAt == null) this.playStep(a);     // frozen, or not loaded yet
     if (v && !v.paused && a.stopAt != null && v.currentTime >= a.stopAt - 0.04) v.pause();
   }
-  paint(a){
+  paint(a, play = true){
     a.shown = a.step;
     a.chs.forEach((c, i) => {
       const on = i === a.step;
@@ -714,7 +740,7 @@ class Component extends DCLogic {
     // hide the one that just left, but only after it has finished fading
     clearTimeout(a.hideT);
     a.hideT = setTimeout(() => a.chs.forEach((c, i) => { if (i !== a.step) c.el.style.visibility = 'hidden'; }), 460);
-    this.playStep(a);
+    if (play) this.playStep(a);
   }
   // Each topic owns an equal stretch of the ten-second film, in the order the
   // topics appear. Stepping forward resumes where the last stretch stopped, so
@@ -723,6 +749,7 @@ class Component extends DCLogic {
     const v = a.vid; if (!v || !v.duration) return;
     const d = v.duration, t0 = d * a.step / a.stops;
     a.stopAt = d * (a.step + 1) / a.stops;
+    v.playbackRate = PHONE_RATE;
     if (Math.abs(v.currentTime - t0) > 0.12) { try { v.currentTime = t0; } catch (e) {} }
     const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
   }
@@ -734,7 +761,7 @@ class Component extends DCLogic {
       a.chs.forEach(c => { c.el.style.transition = st ? 'opacity .42s ease, transform .42s ease' : ''; });
       a.shown = -1; a.stopAt = null;
       if (st) { if (a.at) a.step = a.at(); }
-      else if (a.vid) a.vid.pause();
+      else if (a.vid) { a.vid.pause(); a.vid.playbackRate = 1; }   // a desktop scrubs, it does not play
     });
   }
   reveal(){
