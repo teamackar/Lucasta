@@ -70,7 +70,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 <!-- ACT I — golden hour: outside in -->
 <section id="top" ref="{{ a1Ref }}" data-screen-label="Act I — golden hour" style="position:relative;height:{{ act1H }}">
   <div style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#0c0d0e">
-    <video ref="{{ v1Ref }}" src="media/act1-hillside.mp4" poster="media/act1-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+    <video ref="{{ v1Ref }}" poster="media/act1-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
     <div class="lcScrim" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,13,14,.82) 0%,rgba(12,13,14,.45) 38%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,0) 34%)"></div>
 
     <!-- hero -->
@@ -146,7 +146,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 <!-- ACT II — dusk: windows, sliders, one system -->
 <section ref="{{ a2Ref }}" data-screen-label="Act II — dusk" style="position:relative;height:{{ act2H }}">
   <div style="position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:#0c0d0e">
-    <video ref="{{ v2Ref }}" src="media/act2-dusk.mp4" poster="media/act2-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+    <video ref="{{ v2Ref }}" poster="media/act2-poster.jpg" preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
     <div class="lcScrim" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(12,13,14,.82) 0%,rgba(12,13,14,.45) 38%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,0) 34%)"></div>
 
     <div data-ch="2" data-from="-1" data-to="0.26" style="position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(56px,10vh,104px);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:16px">
@@ -249,6 +249,15 @@ const KEYS = {
   1: [[0, 0], [0.08, 0], [1, 9.96]],
   2: [[0, 0], [0.94, 9.96], [1, 9.96]]
 };
+// Each film has a wide cut (1280x720) and a portrait cut (720x1280), same 10s.
+// The films are full-bleed `object-fit:cover`, so on a tall phone screen the wide
+// cut shows only a narrow slice down the middle. Phones get the portrait cut.
+const FILMS = {
+  1: { wide: 'media/act1-hillside.mp4', tall: 'media/Portrait_vid1.mp4' },
+  2: { wide: 'media/act2-dusk.mp4',     tall: 'media/Portrait_vid2.mp4' }
+};
+const TALL_SCREEN = '(max-width: 900px) and (orientation: portrait)';
+const wantsTall = () => window.matchMedia(TALL_SCREEN).matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerpKeys = (k, p) => {
@@ -284,18 +293,42 @@ class Component extends DCLogic {
       // Some browsers only paint a paused video after one play() call; without it
       // the film composites black. Run it on whatever source the element ends up with.
       const warm = () => { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
-      // Load the whole clip into memory so scrubbing never waits on the network.
-      const src = v.currentSrc || v.src;
-      fetch(src).then(r => r.ok ? r.blob() : null).then(b => {
-        if (!b) return;
-        const url = URL.createObjectURL(b); a.blobUrl = url;
-        // load() aborts the warm-up play below, so run it again once the blob is ready.
+      // Choose the cut that fits this viewport, then load the whole clip into
+      // memory so scrubbing never waits on the network. Re-run on rotation:
+      // it returns straight away unless the viewport crossed the breakpoint,
+      // so only an actual rotation costs a second download.
+      const show = (url, want) => {
+        if (a.file !== want) {                 // rotated again while downloading
+          if (url.slice(0, 5) === 'blob:') URL.revokeObjectURL(url);
+          return;
+        }
+        const old = a.blobUrl;
+        a.blobUrl = url.slice(0, 5) === 'blob:' ? url : null;
+        // load() aborts the warm-up play below, so run it again once data arrives.
         v.addEventListener('loadeddata', warm, { once: true });
-        v.src = url; v.load();
-      }).catch(() => {});
-      warm();
+        v.src = url; v.load(); warm();
+        if (old) URL.revokeObjectURL(old);     // only after the new cut is in
+      };
+      // Fetch each clip ourselves and hand the element a blob. The element never
+      // opens a media connection of its own, so swapping cuts on rotation cannot
+      // stall against the other videos on the page, the whole clip is in memory
+      // before scrubbing starts, and the file is fetched once instead of twice.
+      // On file:// fetch is blocked, so fall back to the path and let the
+      // element load it directly, which is what it did before.
+      a.load = () => {
+        const want = FILMS[id][wantsTall() ? 'tall' : 'wide'];
+        if (a.file === want) return;
+        a.file = want;
+        fetch(want).then(r => r.ok ? r.blob() : null)
+          .then(b => show(b ? URL.createObjectURL(b) : want, want))
+          .catch(() => show(want, want));
+      };
+      a.load();
     });
-    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onResize = () => {
+      this.setState({ w: window.innerWidth });
+      Object.values(this.acts).forEach(a => a.load && a.load());
+    };
     window.addEventListener('resize', this.onResize);
     this.onClick = e => {
       const t = e.target.closest && e.target.closest('[data-jump]'); if (!t) return;
