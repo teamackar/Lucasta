@@ -60,7 +60,168 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
 .lc-listlink:hover{color:#5b6266 !important}
 .lc-cta-sm{font:500 12px/1 'Archivo',sans-serif !important;letter-spacing:.06em !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 18px !important;text-decoration:none}
 .lc-cta-sm:hover{background:#A8A59D !important;color:#111315 !important}
+/* "One house, all day long". Desktop keeps the whole day in one band. On a
+   phone it becomes a slider: drag from morning to evening and the sky, the
+   sun's height and the copy follow. The live values sit on :root, so a React
+   re-render cannot clobber them - the markup only ever holds a constant
+   var() reference. Defaults below are the morning end of the slider. */
+:root{--lc-sky1:#7f9cae;--lc-sky2:#b9c4c2;--lc-sky3:#e6cfae;--lc-sun-x:10%;--lc-sun-y:62%;--lc-op1:1;--lc-op2:0;--lc-op3:0}
+.lc-daysky,.lc-dayslider{display:none}
+.lc-dayslider input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.lc-dayslider input[type=range]:focus-visible{outline:2px solid #EAE7E0;outline-offset:4px}
+.lc-dayslider input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(234,231,224,.3)}
+.lc-dayslider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:#EAE7E0;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.lc-dayslider input[type=range]::-moz-range-track{height:2px;background:rgba(234,231,224,.3)}
+.lc-dayslider input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#EAE7E0;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+@media (max-width:699px){
+  .lc-dayband{display:none}
+  .lc-daysky,.lc-dayslider{display:block}
+  .lc-dayrows{position:relative;display:block;min-height:160px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(234,231,224,.22)}
+  /* the rows carry their rule and padding inline for the desktop grid, so
+     overriding them here needs !important */
+  .lc-dayrows>div{position:absolute;left:0;right:0;top:24px;border-top:0 !important;padding-top:0 !important;transition:opacity .28s ease}
+  .lc-dayrows>div:nth-child(1){opacity:var(--lc-op1)}
+  .lc-dayrows>div:nth-child(2){opacity:var(--lc-op2)}
+  .lc-dayrows>div:nth-child(3){opacity:var(--lc-op3)}
+}
+@media (prefers-reduced-motion:reduce){.lc-dayrows>div{transition:none}}
+/* Loading cover. The hero films are scrubbed by the scroll position, and
+   seeking a film the browser has not finished downloading is what makes the
+   page feel heavy - every seek waits on the network. So the page holds a cover
+   over itself, with a loading ring, until the first film is in memory. The
+   ring spins while the download size is unknown and fills once it is known. */
+.lc-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0c0d0e;transition:opacity .5s ease}
+.lc-loader.is-out{opacity:0;pointer-events:none}
+.lc-loader-ring{display:block;animation:lcSpin 1.1s linear infinite}
+.lc-loader.is-known .lc-loader-ring{animation:none;transform:rotate(-90deg)}
+.lc-loader.is-known .lc-loader-arc{transition:stroke-dashoffset .2s linear}
+.lc-loader-pct{margin:0;font:400 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#A8A59D}
+@keyframes lcSpin{to{transform:rotate(360deg)}}
+@keyframes lcPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .lc-loader-ring,.lc-loader.is-known .lc-loader-ring{animation:lcPulse 1.6s ease-in-out infinite}
+  .lc-loader.is-known .lc-loader-arc{transition:none}
+}
 </style>
+<script>
+(function () {
+  /* Sky palettes at the three moments, taken from the original tiles so the
+     art direction is unchanged - the slider just makes them continuous. */
+  var STOPS = [
+    [[127,156,174],[185,196,194],[230,207,174]],   /* morning   */
+    [[63,120,163],[121,166,192],[195,213,216]],    /* afternoon */
+    [[20,29,46],[59,58,82],[168,96,63]]            /* evening   */
+  ];
+  function rgb(a, b, k) {
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')';
+  }
+  function apply(t) {
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    var seg = t < 0.5 ? 0 : 1, k = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
+    var a = STOPS[seg], b = STOPS[seg + 1], r = document.documentElement.style;
+    for (var i = 0; i < 3; i++) r.setProperty('--lc-sky' + (i + 1), rgb(a[i], b[i], k));
+    r.setProperty('--lc-sun-x', (10 + 80 * t).toFixed(2) + '%');
+    r.setProperty('--lc-sun-y', (62 - 40 * Math.sin(Math.PI * t)).toFixed(2) + '%');
+    var near = t < 0.25 ? 1 : t < 0.75 ? 2 : 3;   /* copy snaps, sky is continuous */
+    for (var n = 1; n <= 3; n++) r.setProperty('--lc-op' + n, n === near ? '1' : '0');
+  }
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el && el.hasAttribute && el.hasAttribute('data-lc-day')) apply(+el.value / 100);
+  });
+  /* The input carries no value attribute, so React leaves it uncontrolled and
+     this start position sticks. Wait for the component to mount. */
+  var tries = 0;
+  (function start() {
+    var el = document.querySelector('[data-lc-day]');
+    if (el) { el.value = 0; apply(0); return; }
+    if (++tries < 120) requestAnimationFrame(start);
+  })();
+})();
+</script>
+<script>
+(function () {
+  /* The loading cover, built here rather than in the component so React never
+     owns it: a re-render cannot clobber the ring, and the cover is already on
+     screen before the page hydrates. The component drives it through
+     window.lcLoader. If anything goes wrong the cover lifts on its own after
+     CAP ms, so it can never trap the page.
+     The helmet's scripts run twice - once where they sit in the page and again
+     from the copy the runtime clones into <head> - so the second run has to
+     bow out, or the page ends up wearing two covers and only takes one off. */
+  if (window.lcLoader) return;
+  var CAP = 14000, FLOOR = 450, LEN = 2 * Math.PI * 25;
+  var box = null, arc = null, pct = null, gone = false, born = Date.now();
+
+  function stop(e) { if (e.cancelable) e.preventDefault(); }
+  var SCROLLKEYS = { 32: 1, 33: 1, 34: 1, 35: 1, 36: 1, 38: 1, 40: 1 };
+  function stopKey(e) {
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (SCROLLKEYS[e.keyCode]) stop(e);
+  }
+  /* Hold the scroll still while the cover is up. The hero is scrubbed by the
+     scroll position, so scrolling now would seek a film that has no data yet -
+     exactly the stutter this cover exists to avoid. Nothing is written to
+     body.style, so the scroll position itself is left alone. */
+  function lock(on) {
+    var f = on ? 'addEventListener' : 'removeEventListener';
+    window[f]('wheel', stop, { passive: false });
+    window[f]('touchmove', stop, { passive: false });
+    window[f]('keydown', stopKey, false);
+  }
+
+  function build() {
+    if (box || gone || !document.body) return;
+    box = document.createElement('div');
+    box.className = 'lc-loader';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-label', 'Loading');
+    box.innerHTML =
+      '<svg class="lc-loader-ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">' +
+        '<circle cx="28" cy="28" r="25" fill="none" stroke="rgba(234,231,224,.18)" stroke-width="2"></circle>' +
+        '<circle class="lc-loader-arc" cx="28" cy="28" r="25" fill="none" stroke="#EAE7E0" stroke-width="2"' +
+          ' stroke-linecap="round" stroke-dasharray="' + (LEN * 0.26).toFixed(1) + ' ' + LEN.toFixed(1) + '"></circle>' +
+      '</svg>' +
+      '<p class="lc-loader-pct" aria-hidden="true">LOADING</p>';
+    document.body.appendChild(box);
+    arc = box.querySelector('.lc-loader-arc');
+    pct = box.querySelector('.lc-loader-pct');
+    lock(true);
+    setTimeout(done, CAP);
+  }
+
+  function progress(f) {
+    if (gone || !arc) return;
+    f = f < 0 ? 0 : f > 1 ? 1 : f;
+    box.className = 'lc-loader is-known';
+    arc.setAttribute('stroke-dasharray', LEN.toFixed(1));
+    arc.setAttribute('stroke-dashoffset', (LEN * (1 - f)).toFixed(1));
+    pct.textContent = Math.round(f * 100) + '%';
+  }
+
+  function done() {
+    if (gone) return;
+    gone = true;
+    lock(false);
+    if (!box) return;
+    box.className = 'lc-loader is-known';
+    arc.setAttribute('stroke-dasharray', LEN.toFixed(1));
+    arc.setAttribute('stroke-dashoffset', '0');
+    pct.textContent = '100%';
+    /* A beat on a full ring, so a film that was already cached does not make
+       the cover flash past before anyone can read it. */
+    setTimeout(function () {
+      box.className = 'lc-loader is-known is-out';
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); box = null; }, 700);
+    }, Math.max(180, FLOOR - (Date.now() - born)));
+  }
+
+  window.lcLoader = { progress: progress, done: done };
+  build();
+  if (!box) document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
 </helmet>
 
 <div ref="{{ rootRef }}" style="background:#111315;color:#EAE7E0;overflow-x:clip">
@@ -126,19 +287,43 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
       <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">One house,<br>all day long</h2>
       <p style="margin:0;max-width:400px;font:400 17px/1.55 'Archivo',sans-serif;color:#C9C6BE">The sun moves and the rooms change with it. Good windows and doors keep up.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;padding:10px;background:#26292c">
-    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#7f9cae 0%,#b9c4c2 48%,#e6cfae 100%);color:#111315">
-      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Morning</h3>
-      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Open the casements early and let the cool air run through the house.</p>
+    <!-- One continuous day instead of three separate colour slabs: the sky runs
+         dawn to night across the band, a dot marks the sun's height at each
+         moment, and the three columns below hang off those marks. On a phone the
+         band keeps its full width and the columns stack under it. -->
+    <div class="lc-dayband" style="position:relative;height:clamp(140px,19vh,230px);background:linear-gradient(90deg,#0b1220 0%,#1b3651 13%,#43748f 30%,#8aa4ab 50%,#c9a87c 69%,#9a5436 83%,#1a141c 100%);box-shadow:inset 0 0 0 1px rgba(234,231,224,.16)">
+      <span style="position:absolute;left:0;right:0;top:74.0%;border-top:1px dashed rgba(234,231,224,.34)"></span>
+      <span style="position:absolute;left:16.667%;top:56%;height:18.000%;width:1px;background:rgba(234,231,224,.45)"></span>
+      <span style="position:absolute;left:16.667%;top:56%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#EAE7E0;box-shadow:0 0 14px 3px rgba(234,231,224,.45)"></span>
+      <span style="position:absolute;left:50%;top:22%;height:52.000%;width:1px;background:rgba(234,231,224,.45)"></span>
+      <span style="position:absolute;left:50%;top:22%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#EAE7E0;box-shadow:0 0 14px 3px rgba(234,231,224,.45)"></span>
+      <span style="position:absolute;left:83.333%;top:60%;height:14.000%;width:1px;background:rgba(234,231,224,.45)"></span>
+      <span style="position:absolute;left:83.333%;top:60%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#EAE7E0;box-shadow:0 0 14px 3px rgba(234,231,224,.45)"></span>
     </div>
-    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#3f78a3 0%,#79a6c0 55%,#c3d5d8 100%);color:#111315">
-      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Afternoon</h3>
-      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Close up. Low-E glass lets the daylight in and turns much of the heat away.</p>
+    <!-- Phone only: the sky at one moment, driven by the slider below. -->
+    <div class="lc-daysky" style="position:relative;height:clamp(180px,28vh,260px);background:linear-gradient(180deg,var(--lc-sky1) 0%,var(--lc-sky2) 55%,var(--lc-sky3) 100%);box-shadow:inset 0 0 0 1px rgba(234,231,224,.16)">
+      <span style="position:absolute;left:0;right:0;top:74%;border-top:1px dashed rgba(17,19,21,.32)"></span>
+      <span style="position:absolute;left:var(--lc-sun-x);top:var(--lc-sun-y);width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#fffaf0;box-shadow:0 0 24px 8px rgba(255,246,222,.55)"></span>
     </div>
-    <div style="min-height:clamp(260px,52vh,520px);box-sizing:border-box;padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(180deg,#141d2e 0%,#3b3a52 46%,#a8603f 100%);color:#ffffff">
-      <h3 style="margin:0;font:300 clamp(30px,3.2vw,50px)/1 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Evening</h3>
-      <p style="margin:0;max-width:330px;font:400 17px/1.5 'Archivo',sans-serif">Slide the doors back. The terrace is the best room in the house again.</p>
+    <div class="lc-dayslider" style="margin-top:14px">
+      <input type="range" min="0" max="100" step="1" data-lc-day aria-label="Time of day, from morning to evening">
+      <div style="display:flex;justify-content:space-between;font:400 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#A8A59D">
+        <span>MORNING</span><span>AFTERNOON</span><span>EVENING</span>
+      </div>
     </div>
+    <div class="lc-dayrows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(28px,3vw,44px) clamp(24px,3vw,48px);margin-top:clamp(28px,3vw,44px)">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:24px 0 0;border-top:1px solid rgba(234,231,224,.22)">
+        <h3 style="margin:0;font:300 clamp(26px,2.6vw,40px)/1.05 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Morning</h3>
+        <p style="margin:0;font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Open the casements early and let the cool air run through the house.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:24px 0 0;border-top:1px solid rgba(234,231,224,.22)">
+        <h3 style="margin:0;font:300 clamp(26px,2.6vw,40px)/1.05 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Afternoon</h3>
+        <p style="margin:0;font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Close up. Low-E glass lets the daylight in and turns much of the heat away.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:24px 0 0;border-top:1px solid rgba(234,231,224,.22)">
+        <h3 style="margin:0;font:300 clamp(26px,2.6vw,40px)/1.05 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.02em">Evening</h3>
+        <p style="margin:0;font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Slide the doors back. The terrace is the best room in the house again.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -177,7 +362,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
   <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
     <div style="position:relative;height:100vh;min-height:680px;overflow:hidden">
       <sc-for list="{{ layers }}" as="p" hint-placeholder-count="18">
-        <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></sc-if><sc-if value="{{ p.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ p.vid }}" poster="{{ p.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></video></sc-if>
+        <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></sc-if><sc-if value="{{ p.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ p.vid }}" poster="{{ p.poster }}" preload="none" data-filmthumb="" muted="" playsinline="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:{{ p.op }}"></video></sc-if>
       </sc-for>
       <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,14,.7) 0%,rgba(12,13,14,.34) 42%,rgba(12,13,14,0) 66%),linear-gradient(0deg,rgba(12,13,14,.86) 0%,rgba(12,13,14,.5) 26%,rgba(12,13,14,0) 48%)"></div>
       <div style="position:absolute;inset:0;padding:110px clamp(20px,5vw,80px) clamp(48px,8vh,84px);display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
@@ -190,7 +375,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
         <div style="flex:none;width:min(400px,30vw);display:flex;flex-direction:column;gap:20px">
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
             <sc-for list="{{ shots }}" as="s" hint-placeholder-count="3">
-              <button type="button" onClick="{{ s.show }}" onMouseEnter="{{ s.show }}" aria-label="{{ s.label }}" aria-pressed="{{ s.on }}" style="padding:0;border:2px solid {{ s.line }};background:#16191b;cursor:pointer;aspect-ratio:4 / 3;overflow:hidden"><sc-if value="{{ s.img }}" hint-placeholder-val="{{ true }}"><img src="{{ s.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ s.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ s.vid }}" poster="{{ s.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></button>
+              <button type="button" onClick="{{ s.show }}" onMouseEnter="{{ s.show }}" aria-label="{{ s.label }}" aria-pressed="{{ s.on }}" style="padding:0;border:2px solid {{ s.line }};background:#16191b;cursor:pointer;aspect-ratio:4 / 3;overflow:hidden"><sc-if value="{{ s.img }}" hint-placeholder-val="{{ true }}"><img src="{{ s.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ s.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ s.vid }}" poster="{{ s.poster }}" preload="none" data-filmthumb="" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></button>
             </sc-for>
           </div>
           <p style="margin:0;min-height:84px;font:400 20px/1.4 'Archivo',sans-serif">{{ cur.line }}</p>
@@ -210,7 +395,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
             <span style="position:absolute;left:20px;right:20px;bottom:22px;display:flex;flex-direction:column;gap:10px"><span style="font:300 36px/1 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em">{{ c.name }}</span><span style="font:400 16px/1.45 'Archivo',sans-serif;color:#DAD7CF">{{ c.line }}</span></span>
           </a>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-              <sc-for list="{{ c.extra }}" as="x" hint-placeholder-count="2"><div style="aspect-ratio:4 / 3;overflow:hidden;background:#16191b"><sc-if value="{{ x.img }}" hint-placeholder-val="{{ true }}"><img src="{{ x.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ x.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ x.vid }}" poster="{{ x.poster }}" preload="metadata" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></div></sc-for>
+              <sc-for list="{{ c.extra }}" as="x" hint-placeholder-count="2"><div style="aspect-ratio:4 / 3;overflow:hidden;background:#16191b"><sc-if value="{{ x.img }}" hint-placeholder-val="{{ true }}"><img src="{{ x.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ x.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ x.vid }}" poster="{{ x.poster }}" preload="none" data-filmthumb="" muted="" playsinline="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if></div></sc-for>
             </div>
           </li>
         </sc-for>
@@ -297,10 +482,19 @@ class Component extends DCLogic {
       // memory so scrubbing never waits on the network. Re-run on rotation:
       // it returns straight away unless the viewport crossed the breakpoint,
       // so only an actual rotation costs a second download.
+      // Resolves once the element holds enough of the clip to seek inside it
+      // without going back to the network, which is what the cover waits for.
+      const ready = () => new Promise(res => {
+        let t = 0;
+        const go = () => { clearTimeout(t); v.removeEventListener('canplaythrough', go); res(); };
+        if (v.readyState >= 3) { go(); return; }
+        v.addEventListener('canplaythrough', go);
+        t = setTimeout(go, 5000);
+      });
       const show = (url, want) => {
         if (a.file !== want) {                 // rotated again while downloading
           if (url.slice(0, 5) === 'blob:') URL.revokeObjectURL(url);
-          return;
+          return Promise.resolve();
         }
         const old = a.blobUrl;
         a.blobUrl = url.slice(0, 5) === 'blob:' ? url : null;
@@ -308,6 +502,7 @@ class Component extends DCLogic {
         v.addEventListener('loadeddata', warm, { once: true });
         v.src = url; v.load(); warm();
         if (old) URL.revokeObjectURL(old);     // only after the new cut is in
+        return ready();
       };
       // Fetch each clip ourselves and hand the element a blob. The element never
       // opens a media connection of its own, so swapping cuts on rotation cannot
@@ -315,16 +510,43 @@ class Component extends DCLogic {
       // before scrubbing starts, and the file is fetched once instead of twice.
       // On file:// fetch is blocked, so fall back to the path and let the
       // element load it directly, which is what it did before.
-      a.load = () => {
+      // onBytes, when passed, is called with 0-1 as the clip arrives, which is
+      // what fills the loading ring. Reading the body in chunks is the only way
+      // to know how far along a download is, so take that path whenever the
+      // server tells us the length; otherwise fall back to one blob and let the
+      // ring spin instead of filling.
+      a.load = onBytes => {
         const want = FILMS[id][wantsTall() ? 'tall' : 'wide'];
-        if (a.file === want) return;
+        if (a.file === want) return Promise.resolve();
         a.file = want;
-        fetch(want).then(r => r.ok ? r.blob() : null)
-          .then(b => show(b ? URL.createObjectURL(b) : want, want))
-          .catch(() => show(want, want));
+        return fetch(want).then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const total = +r.headers.get('content-length') || 0;
+          if (!onBytes || !total || !r.body || !r.body.getReader) return r.blob();
+          const reader = r.body.getReader(), parts = [];
+          let got = 0;
+          const pump = () => reader.read().then(({ done, value }) => {
+            if (done) return new Blob(parts, { type: r.headers.get('content-type') || 'video/mp4' });
+            parts.push(value); got += value.length; onBytes(got / total);
+            return pump();
+          });
+          return pump();
+        })
+        .then(b => show(URL.createObjectURL(b), want))
+        .catch(() => show(want, want));
       };
-      a.load();
     });
+    // Act I first, with the cover up; Act II only once Act I can be scrubbed.
+    // Downloading both at once splits the bandwidth and makes the film you are
+    // actually looking at arrive later, and Act II is five screens down, so it
+    // has all the time it needs.
+    const ld = window.lcLoader || { progress(){}, done(){} };
+    const act1 = this.acts[1].load;
+    (act1 ? act1(p => ld.progress(p)) : Promise.resolve())
+      .catch(() => {})
+      .then(() => { ld.done(); return this.acts[2].load && this.acts[2].load(); })
+      .catch(() => {})
+      .then(() => { this.filmsIn = true; this.wakeThumbs(); });
     this.onResize = () => {
       this.setState({ w: window.innerWidth });
       Object.values(this.acts).forEach(a => a.load && a.load());
@@ -343,6 +565,20 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(this.tick);
     setTimeout(() => this.reveal(), 80);
   }
+  // Three Collection thumbnails are frames of the Act I film, so with
+  // preload="metadata" each one opens its own connection to the same six-megabyte
+  // file and the hero ends up queued behind them. They start at preload="none",
+  // showing their posters, and are woken once the hero films are in memory.
+  // React is given the constant preload="none", so it never writes the attribute
+  // again and this sticks - but a re-render can build a fresh element, hence the
+  // repeat from componentDidUpdate.
+  wakeThumbs(){
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('video[data-filmthumb]').forEach(v => {
+      if (v.preload === 'none') v.preload = 'metadata';   // this alone starts the load; load() too would fetch twice
+    });
+  }
+  componentDidUpdate(){ if (this.filmsIn) this.wakeThumbs(); }
   componentWillUnmount(){
     cancelAnimationFrame(this.raf);
     window.removeEventListener('resize', this.onResize);
