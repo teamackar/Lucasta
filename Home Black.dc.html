@@ -442,6 +442,15 @@ const FILMS = {
   2: { wide: 'media/act2-dusk.mp4',     tall: 'media/Portrait_vid2.mp4' }
 };
 const TALL_SCREEN = '(max-width: 900px) and (orientation: portrait)';
+// On a phone the film steps instead of being scrubbed: one swipe moves to the
+// next topic and plays that stretch of the film. Seeking a film frame by frame
+// is what stutters on a phone - playing it does not, and stepping forward lands
+// exactly where the last stretch stopped, so it does not even seek. CHAPTERS is
+// the number of data-ch blocks in each act; it also sets how tall each act is in
+// stepped mode, one screen per topic, so it has to match the markup.
+const CHAPTERS = { 1: 6, 2: 3 };
+const STEP_W = 900;
+const stepped = () => window.innerWidth < STEP_W;
 const wantsTall = () => window.matchMedia(TALL_SCREEN).matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -515,6 +524,60 @@ class Component extends DCLogic {
       // to know how far along a download is, so take that path whenever the
       // server tells us the length; otherwise fall back to one blob and let the
       // ring spin instead of filling.
+      // ---- the stepper -------------------------------------------------
+      a.stops = CHAPTERS[id];
+      a.step = 0; a.shown = -1; a.stopAt = null; a.busy = false; a.touch = null; a.gest = null;
+      a.at = () => {
+        const span = Math.max(1, a.sec.offsetHeight - window.innerHeight);
+        return Math.round(clamp(-a.sec.getBoundingClientRect().top / span, 0, 1) * Math.max(1, a.stops - 1));
+      };
+      a.goto = i => {
+        i = clamp(i, 0, a.stops - 1);
+        const span = Math.max(1, a.sec.offsetHeight - window.innerHeight);
+        const top = a.sec.getBoundingClientRect().top + window.scrollY + span * (i / Math.max(1, a.stops - 1));
+        a.step = i; a.busy = true;
+        clearTimeout(a.settle);
+        a.settle = setTimeout(() => { a.busy = false; }, 700);
+        window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      };
+      const pinned = () => {
+        const r = a.sec.getBoundingClientRect();
+        return r.top <= 1 && r.bottom >= window.innerHeight - 1;
+      };
+      // At either end of an act the gesture is left alone, so the page carries
+      // on out of the film exactly the way it always did.
+      const canStep = dir => a.step + dir >= 0 && a.step + dir <= a.stops - 1;
+      a.onWheel = e => {
+        if (!stepped() || !pinned()) return;
+        const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+        if (!dir) return;
+        if (a.busy) { if (e.cancelable) e.preventDefault(); return; }   // mid-move
+        if (!canStep(dir)) return;
+        if (e.cancelable) e.preventDefault();
+        a.goto(a.step + dir);
+      };
+      a.onTouchStart = e => { a.touch = e.touches[0].clientY; a.gest = null; };
+      // The direction is settled on the first few pixels of the swipe, because
+      // once the browser has begun scrolling it will not hand the gesture back.
+      a.onTouchMove = e => {
+        if (a.touch == null || !stepped() || !pinned()) return;
+        const dy = a.touch - e.touches[0].clientY;       // positive: swiping up, going forward
+        if (a.gest === null) {
+          if (Math.abs(dy) < 8) return;
+          const dir = dy > 0 ? 1 : -1;
+          a.gest = a.busy ? 'hold' : canStep(dir) ? dir : 'page';
+        }
+        if (a.gest === 'page') return;
+        if (e.cancelable) e.preventDefault();
+        if (a.gest !== 'hold' && !a.busy && Math.abs(dy) > 28) { a.goto(a.step + a.gest); a.gest = 'hold'; }
+      };
+      a.onTouchEnd = () => { a.touch = null; a.gest = null; };
+      a.sec.addEventListener('wheel', a.onWheel, { passive: false });
+      a.sec.addEventListener('touchstart', a.onTouchStart, { passive: true });
+      a.sec.addEventListener('touchmove', a.onTouchMove, { passive: false });
+      a.sec.addEventListener('touchend', a.onTouchEnd, { passive: true });
+      a.sec.addEventListener('touchcancel', a.onTouchEnd, { passive: true });
+
       a.load = onBytes => {
         const want = FILMS[id][wantsTall() ? 'tall' : 'wide'];
         if (a.file === want) return Promise.resolve();
@@ -584,16 +647,28 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onResize);
     if (this.rootRef.current) this.rootRef.current.removeEventListener('click', this.onClick);
     if (this.io) this.io.disconnect();
-    Object.values(this.acts || {}).forEach(a => a.blobUrl && URL.revokeObjectURL(a.blobUrl));
+    Object.values(this.acts || {}).forEach(a => {
+      if (a.blobUrl) URL.revokeObjectURL(a.blobUrl);
+      clearTimeout(a.settle); clearTimeout(a.hideT);
+      if (!a.sec || !a.onWheel) return;
+      a.sec.removeEventListener('wheel', a.onWheel);
+      a.sec.removeEventListener('touchstart', a.onTouchStart);
+      a.sec.removeEventListener('touchmove', a.onTouchMove);
+      a.sec.removeEventListener('touchend', a.onTouchEnd);
+      a.sec.removeEventListener('touchcancel', a.onTouchEnd);
+    });
   }
   frame(){
-    const vh = window.innerHeight; 
+    const vh = window.innerHeight;
+    const st = stepped();
+    if (this.mode !== st) { this.mode = st; this.setMode(st); }
     Object.keys(this.acts).forEach(id => {
       const a = this.acts[id]; if (!a.sec) return;
       const r = a.sec.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) return;
       const span = Math.max(1, a.sec.offsetHeight - vh);
       const p = clamp(-r.top / span, 0, 1);
+      if (st) { this.stepFrame(a, p, r); return; }
       const target = lerpKeys(KEYS[id], p);
       a.cur += (target - a.cur) * 0.2;
       if (Math.abs(target - a.cur) < 0.002) a.cur = target;
@@ -611,6 +686,55 @@ class Component extends DCLogic {
         c.el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
         c.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
       });
+    });
+  }
+  // Stepped mode. Nothing here seeks per frame: the scroll only ever decides
+  // which topic is current, and the film plays that topic's stretch and stops.
+  stepFrame(a, p, r){
+    const n = Math.max(1, a.stops - 1), near = Math.round(p * n);
+    const pinned = r.top <= 1 && r.bottom >= window.innerHeight - 1;
+    // A fling that carries into the film is pulled onto the nearest topic
+    // rather than racing through all of them.
+    if (pinned && !a.busy && a.touch == null && Math.abs(p * n - near) > 0.02) a.goto(near);
+    else if (!a.busy && a.step !== near) a.step = near;
+    if (a.shown !== a.step) this.paint(a);
+    else if (a.stopAt == null) this.playStep(a);     // the film was not loaded yet
+    const v = a.vid;
+    if (v && !v.paused && a.stopAt != null && v.currentTime >= a.stopAt - 0.04) v.pause();
+  }
+  paint(a){
+    a.shown = a.step;
+    a.chs.forEach((c, i) => {
+      const on = i === a.step;
+      if (on) c.el.style.visibility = 'visible';
+      c.el.style.opacity = on ? '1' : '0';
+      c.el.style.transform = on ? 'none' : 'translateY(14px)';
+      c.el.style.pointerEvents = on ? 'auto' : 'none';
+    });
+    // hide the one that just left, but only after it has finished fading
+    clearTimeout(a.hideT);
+    a.hideT = setTimeout(() => a.chs.forEach((c, i) => { if (i !== a.step) c.el.style.visibility = 'hidden'; }), 460);
+    this.playStep(a);
+  }
+  // Each topic owns an equal stretch of the ten-second film, in the order the
+  // topics appear. Stepping forward resumes where the last stretch stopped, so
+  // only stepping back ever costs a seek.
+  playStep(a){
+    const v = a.vid; if (!v || !v.duration) return;
+    const d = v.duration, t0 = d * a.step / a.stops;
+    a.stopAt = d * (a.step + 1) / a.stops;
+    if (Math.abs(v.currentTime - t0) > 0.12) { try { v.currentTime = t0; } catch (e) {} }
+    const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+  }
+  setMode(st){
+    Object.values(this.acts || {}).forEach(a => {
+      if (!a.chs) return;
+      // The captions cross-fade between topics, but on a desktop their opacity
+      // is written every frame, where a transition would only lag the scrub.
+      a.chs.forEach(c => { c.el.style.transition = st ? 'opacity .42s ease, transform .42s ease' : ''; });
+      a.shown = -1; a.stopAt = null;
+      if (st) { if (a.at) a.step = a.at(); }
+      else if (a.vid) a.vid.pause();
     });
   }
   reveal(){
@@ -634,8 +758,10 @@ class Component extends DCLogic {
       cur: ITEMS[this.state.pick],
       shots: ITEMS[this.state.pick].more.map((s, i) => ({ ...s, on: i === this.state.shot, label: `Show picture ${i + 1} of ${ITEMS[this.state.pick].name}`, line: i === this.state.shot ? '#EAE7E0' : 'rgba(234,231,224,.35)', show: () => this.setState({ shot: i }) })),
       layers: ITEMS.flatMap((c, i) => c.more.map((s, k) => ({ ...s, op: i === this.state.pick && k === this.state.shot ? 1 : 0 }))),
-      act1H: ((p.act1Screens ?? 7) * 100) + 'vh',
-      act2H: ((p.act2Screens ?? 5) * 100) + 'vh'
+      // One screen per topic when the film steps, so every stop is a whole
+      // screen of swipe; the authored lengths are what a desktop scrubs through.
+      act1H: ((this.state.w < STEP_W ? CHAPTERS[1] : (p.act1Screens ?? 7)) * 100) + 'vh',
+      act2H: ((this.state.w < STEP_W ? CHAPTERS[2] : (p.act2Screens ?? 5)) * 100) + 'vh'
     };
   }
 }
