@@ -59,26 +59,130 @@ main .lc-nextlink:hover{background:#0b0d0e !important}
 .lc-listlink:hover{color:#5b6266 !important}
 .lc-cta-sm{font:500 12px/1 'Archivo',sans-serif !important;letter-spacing:.06em !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 18px !important;text-decoration:none}
 .lc-cta-sm:hover{background:#A8A59D !important;color:#111315 !important}
-/* Door plans: still until you hover the card, then they open and close.
-   Paused on the 0% keyframe is the shut door, so a card at rest reads as closed.
-   Readers who ask for reduced motion keep the SVGs' own `animation:none`,
-   which leaves each door drawn open, and hover does nothing. */
-.lc-doorcard svg [class*="lc-"]{animation-play-state:paused}
-.lc-doorcard:hover svg [class*="lc-"],
-.lc-doorcard:focus-within svg [class*="lc-"]{animation-play-state:running}
+/* Door plans: each card is its own small machine.
+   --lc-open is the switch all four read: 0 shut, 1 open. A pointer hovering
+   the card sets it, so does keyboard focus, and so does .lc-tap-open, which a
+   tap adds on a touch screen. Every moving part is written as an interpolation
+   between those two, so letting a card go runs the move backwards from
+   wherever it had reached instead of jumping.
+   Hover sits behind (hover:hover) on purpose: a touch screen leaves :hover
+   stuck on whatever was tapped last, which would stop a tapped door ever
+   shutting again.
+   Nothing loops, and no card can set off another: the switch is set per card,
+   and each plan's parts carry class names belonging to that one SVG.
+   --lc-dur is the main travel and --lc-stg the stagger between parts, so the
+   speed of all four is set from this one place. */
+.lc-doorcard{--lc-open:0;--lc-dur:.54s;--lc-stg:.13s;--lc-ease:cubic-bezier(.33,0,.12,1)}
+@media (hover:hover){.lc-doorcard:hover{--lc-open:1}}
+.lc-doorcard:focus-within,.lc-doorcard.lc-tap-open{--lc-open:1}
+/* Three delays the plans share. A transition takes its delay from the state it
+   is moving to, so reading the switch gives a delay in one direction only:
+   --lc-lead holds a part back on the way open, --lc-trail and --lc-settle hold
+   it back on the way shut, by the stagger and by a whole travel. */
+.lc-doorcard{--lc-lead:calc(var(--lc-open) * var(--lc-stg));--lc-trail:calc((1 - var(--lc-open)) * var(--lc-stg));--lc-settle:calc((1 - var(--lc-open)) * var(--lc-dur))}
+/* Readers who ask for less motion still get both states, taken instantly
+   rather than travelled. */
+@media (prefers-reduced-motion:reduce){.lc-doorcard *{transition-duration:1ms!important;transition-delay:0s!important;animation-duration:1ms!important}}
+/* A touch screen has no hover, so each card says how to work it. The hint
+   fades as that card's door opens, on the same switch the drawing runs on, and
+   goes for good once the card has been opened once. cursor:pointer is not idle
+   decoration here: Safari on iOS treats an element carrying it as tappable,
+   which is one of the things that gets a tap through to a plain element. */
+.lc-doorplan{position:relative}
+.lc-tap{display:none}
+@media (hover:none),(pointer:coarse){
+  .lc-doorcard{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lc-tap{display:block;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 11px;border:1px solid rgba(234,231,224,.22);border-radius:99px;background:rgba(11,13,14,.72);font:400 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9C6BE;white-space:nowrap;pointer-events:none;opacity:calc(1 - var(--lc-open));transition:opacity .3s ease}
+  .lc-doorcard.lc-seen .lc-tap{opacity:0}
+}
+/* The four cards: a grid wherever there is room for one. On a phone they stay
+   one below the other, but each pins just under the fixed header as it
+   arrives, so the next card rides up and settles on top of it. The tops are
+   stepped 12px apart, which leaves a sliver of every card underneath showing,
+   the way a dealt deck sits. */
+.lc-doorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+@media (max-width:760px){
+  .lc-doorgrid{display:block;padding-bottom:14vh}
+  .lc-doorgrid>.lc-doorcard{position:sticky}
+  .lc-doorgrid>.lc-doorcard+.lc-doorcard{margin-top:18px}
+  .lc-doorgrid>.lc-doorcard:nth-child(1){top:84px}
+  .lc-doorgrid>.lc-doorcard:nth-child(2){top:96px}
+  .lc-doorgrid>.lc-doorcard:nth-child(3){top:108px}
+  .lc-doorgrid>.lc-doorcard:nth-child(4){top:120px}
+}
 </style>
 <script>
 (function () {
-  /* Rewind a card's door to shut when the pointer leaves, so every hover
-     starts from closed instead of resuming wherever it stopped.
-     Play and pause stay in CSS; this only moves the clock back. */
-  document.addEventListener('pointerout', function (e) {
-    var t = e.target, card = t && t.closest && t.closest('.lc-doorcard');
-    if (!card || card.contains(e.relatedTarget)) return;
-    var svg = card.querySelector('svg');
-    if (!svg || !svg.getAnimations) return;
-    svg.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 0; });
-  });
+  /* Two jobs, both state that CSS cannot hold on its own.
+     1. A card is marked .lc-seen the first time it is reached. That retires
+        the card's hint and releases the closing arrow on the lift and slide
+        plan: the arrow hangs off the card's resting rule, so without this it
+        would sweep once on page load. Set on the next frame, after :hover has
+        been applied, so the resting rule cannot match for a frame on the way
+        in.
+     2. A tap opens a card and a second tap shuts it, through .lc-tap-open.
+        Each card holds its own state, so opening one leaves the rest alone.
+
+     The tap is read from pointerdown and pointerup, not from a click. Safari
+     on iOS does not let a click on a plain element like this one reach a
+     listener on the document, so a delegated click never fired on an iPhone;
+     pointer events do reach it. Reading pointerup also drops any tap delay,
+     and checking it against the pointerdown that came before tells a tap apart
+     from the start of a scroll. Whether a tap or a mouse is in play is decided
+     per event, from pointerType, rather than once at load from a media query,
+     because a device can have both.
+     Every name below is lower case on purpose: the page runtime rewrites any
+     camelCase word followed by "=" into an attribute name, inside scripts as
+     well, so a name like tapCard would be mangled into something that will not
+     parse. */
+  /* The runtime mounts a second copy of this script into the head, so without
+     this guard everything below is bound twice and a tap toggles the card
+     twice, which cancels itself out and looks like nothing happening at all. */
+  if (window.lcdoors) return;
+  window.lcdoors = 1;
+
+  var tapcard = null, tapx = 0, tapy = 0;
+
+  function cardof(e) {
+    var t = e.target;
+    return t && t.closest ? t.closest('.lc-doorcard') : null;
+  }
+  function seen(card) {
+    if (!card || card.classList.contains('lc-seen')) return;
+    requestAnimationFrame(function () { card.classList.add('lc-seen'); });
+  }
+  function flip(card) {
+    if (!card) return;
+    card.classList.add('lc-seen');
+    card.classList.toggle('lc-tap-open');
+  }
+
+  document.addEventListener('focusin', function (e) { seen(cardof(e)); }, true);
+  /* Only a mouse arriving counts as reaching a card. A finger dragging the
+     page to scroll fires pointerover too, and that would retire the hint on a
+     card the reader never opened. */
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'mouse') seen(cardof(e));
+  }, true);
+
+  if (!window.PointerEvent) {
+    document.addEventListener('click', function (e) { flip(cardof(e)); });
+    return;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    tapcard = cardof(e);
+    tapx = e.clientX;
+    tapy = e.clientY;
+  }, true);
+  document.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var card = cardof(e);
+    var moved = Math.abs(e.clientX - tapx) > 10 || Math.abs(e.clientY - tapy) > 10;
+    if (card && card === tapcard && !moved) flip(card);
+    tapcard = null;
+  }, true);
+  document.addEventListener('pointercancel', function () { tapcard = null; }, true);
 })();
 </script>
 </helmet>
@@ -102,23 +206,25 @@ main .lc-nextlink:hover{background:#0b0d0e !important}
     <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Four doors,<br>from above</h2>
     <p style="margin:0;max-width:420px;font:400 16px/1.6 'Archivo',sans-serif;color:#A8A59D">Seen in plan, the way an architect draws them. The thick bars at each side are your walls.</p>
   </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px">
+<div class="lc-doorgrid">
     <article class="lc-doorcard" style="display:flex;flex-direction:column;background:#0b0d0e;box-shadow:0 0 0 1px #3b4044">
-      <div style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a two-panel lift and slide door: one panel lifts off its seal, glides behind the fixed panel, then settles back down and closes." fill="none">
+      <div class="lc-doorplan" style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><span class="lc-tap" aria-hidden="true">Tap to open</span><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a two-panel lift and slide door: one panel lifts off its seal, glides behind the fixed panel, then settles back down and closes." fill="none">
 <style>
-.lc-slide-pan{transform:translateX(-102px);animation:lc-slide-pan 8s linear infinite}
-@keyframes lc-slide-pan{0%,18.75%{transform:translateX(0);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}43.75%,63.75%{transform:translateX(-102px);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}88.75%,100%{transform:translateX(0)}}
-.lc-slide-leaf{stroke-width:6.5px;animation:lc-slide-leaf 8s linear infinite}
-@keyframes lc-slide-leaf{0%,8.75%{stroke-width:5px;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}16.25%,90%{stroke-width:6.5px;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}96.25%,100%{stroke-width:5px}}
-.lc-slide-seal{opacity:0;stroke-width:16px;animation:lc-slide-seal 8s linear infinite}
-@keyframes lc-slide-seal{0%,8.75%{opacity:1;stroke-width:10px;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}16.25%,90%{opacity:0;stroke-width:16px;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}96.25%,100%{opacity:1;stroke-width:10px}}
-.lc-slide-lever{transform:scaleX(-1);animation:lc-slide-lever 8s linear infinite}
-@keyframes lc-slide-lever{0%,6.25%{transform:scaleX(1);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}15%,90%{transform:scaleX(-1);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}97.5%,100%{transform:scaleX(1)}}
-.lc-slide-go{opacity:1;animation:lc-slide-go 8s linear infinite}
-@keyframes lc-slide-go{0%,13.75%{opacity:0;transform:translateX(12px)}20%{opacity:1;transform:translateX(6px)}33.75%{opacity:1;transform:translateX(-14px)}41.25%,100%{opacity:0;transform:translateX(-22px)}}
-.lc-slide-back{opacity:0;animation:lc-slide-back 8s linear infinite}
-@keyframes lc-slide-back{0%,58.75%{opacity:0;transform:translateX(-22px)}65%{opacity:1;transform:translateX(-16px)}78.75%{opacity:1;transform:translateX(4px)}86.25%,100%{opacity:0;transform:translateX(12px)}}
-@media (prefers-reduced-motion:reduce){[class^="lc-slide-"]{animation:none!important}}
+/* Shut when the switch reads 0, open at 1. The delays carry the order each
+   way: opening is handle, lift off the seal, then roll; closing is roll back,
+   then settle down and turn the handle. */
+.lc-slide-pan{transform:translateX(calc(var(--lc-open) * -102px));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-lead)}
+.lc-slide-leaf{stroke-width:calc(5px + var(--lc-open) * 1.5px);transition:stroke-width .18s ease var(--lc-settle)}
+.lc-slide-seal{opacity:calc(1 - var(--lc-open));stroke-width:calc(10px + var(--lc-open) * 6px);transition:opacity .18s ease var(--lc-settle),stroke-width .18s ease var(--lc-settle)}
+.lc-slide-lever{transform:scaleX(calc(1 - var(--lc-open) * 2));transition:transform .2s cubic-bezier(.4,0,.2,1) var(--lc-settle)}
+/* One arrow sweeps with the panel each way. The closing one hangs off the
+   card's resting rule, so it plays when the card is let go, and .lc-seen holds
+   it back until that card has been opened at least once. */
+.lc-slide-go,.lc-slide-back{opacity:0}
+:is(.lc-doorcard:hover,.lc-doorcard:focus-within,.lc-doorcard.lc-tap-open) .lc-slide-go{animation:lc-slide-go calc(var(--lc-dur) + var(--lc-stg)) ease-out both}
+.lc-doorcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-slide-back{animation:lc-slide-back calc(var(--lc-dur) + var(--lc-stg)) ease-out both}
+@keyframes lc-slide-go{0%{opacity:0;transform:translateX(12px)}22%{opacity:1;transform:translateX(4px)}70%{opacity:1;transform:translateX(-14px)}100%{opacity:0;transform:translateX(-22px)}}
+@keyframes lc-slide-back{0%{opacity:0;transform:translateX(-22px)}22%{opacity:1;transform:translateX(-14px)}70%{opacity:1;transform:translateX(4px)}100%{opacity:0;transform:translateX(12px)}}
 </style>
 <defs>
 <linearGradient id="lc-slide-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
@@ -140,17 +246,15 @@ main .lc-nextlink:hover{background:#0b0d0e !important}
       </div>
     </article>
     <article class="lc-doorcard" style="display:flex;flex-direction:column;background:#0b0d0e;box-shadow:0 0 0 1px #3b4044">
-      <div style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a folding door: four leaves fold against each other and stack at one side, then unfold back across the opening." fill="none">
+      <div class="lc-doorplan" style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><span class="lc-tap" aria-hidden="true">Tap to open</span><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a folding door: four leaves fold against each other and stack at one side, then unfold back across the opening." fill="none">
 <style>
-.lc-fold-a{transform:rotate(-76deg);animation:lc-fold-a 8s linear infinite}
-@keyframes lc-fold-a{0%,8.75%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}41.25%,61.25%{transform:rotate(-76deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}91.25%,100%{transform:rotate(0deg)}}
-.lc-fold-b{transform:rotate(152deg);animation:lc-fold-b 8s linear infinite}
-@keyframes lc-fold-b{0%,8.75%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}41.25%,61.25%{transform:rotate(152deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}91.25%,100%{transform:rotate(0deg)}}
-.lc-fold-c{transform:rotate(-152deg);animation:lc-fold-c 8s linear infinite}
-@keyframes lc-fold-c{0%,8.75%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}41.25%,61.25%{transform:rotate(-152deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}91.25%,100%{transform:rotate(0deg)}}
-.lc-fold-gap{transform:scaleX(0.758);animation:lc-fold-gap 8s linear infinite}
-@keyframes lc-fold-gap{0%{transform:scaleX(0)}8.75%{transform:scaleX(0)}10.375%{transform:scaleX(0)}12%{transform:scaleX(0)}13.625%{transform:scaleX(0.001)}15.25%{transform:scaleX(0.003)}16.875%{transform:scaleX(0.009)}18.5%{transform:scaleX(0.021)}20.125%{transform:scaleX(0.046)}21.75%{transform:scaleX(0.095)}23.375%{transform:scaleX(0.177)}25%{transform:scaleX(0.285)}26.625%{transform:scaleX(0.397)}28.25%{transform:scaleX(0.494)}29.875%{transform:scaleX(0.571)}31.5%{transform:scaleX(0.631)}33.125%{transform:scaleX(0.676)}34.75%{transform:scaleX(0.709)}36.375%{transform:scaleX(0.732)}38%{transform:scaleX(0.747)}39.625%{transform:scaleX(0.756)}41.25%{transform:scaleX(0.758)}61.25%{transform:scaleX(0.758)}62.75%{transform:scaleX(0.753)}64.25%{transform:scaleX(0.739)}65.75%{transform:scaleX(0.717)}67.25%{transform:scaleX(0.682)}68.75%{transform:scaleX(0.634)}70.25%{transform:scaleX(0.566)}71.75%{transform:scaleX(0.478)}73.25%{transform:scaleX(0.368)}74.75%{transform:scaleX(0.25)}76.25%{transform:scaleX(0.149)}77.75%{transform:scaleX(0.08)}79.25%{transform:scaleX(0.041)}80.75%{transform:scaleX(0.02)}82.25%{transform:scaleX(0.009)}83.75%{transform:scaleX(0.004)}85.25%{transform:scaleX(0.001)}86.75%{transform:scaleX(0)}88.25%{transform:scaleX(0)}89.75%{transform:scaleX(0)}91.25%{transform:scaleX(0)}100%{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){[class^="lc-fold-"]{animation:none!important}}
+/* Flat across the opening at 0, folded and stacked at the side at 1. The
+   gap's easing runs later than the leaves' because the floor it uncovers grows
+   with the sine of the fold, not with the fold itself. */
+.lc-fold-a{transform:rotate(calc(var(--lc-open) * -76deg));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-fold-b{transform:rotate(calc(var(--lc-open) * 152deg));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-fold-c{transform:rotate(calc(var(--lc-open) * -152deg));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-fold-gap{transform:scaleX(calc(var(--lc-open) * .758));transition:transform var(--lc-dur) cubic-bezier(.72,0,.26,1)}
 </style>
 <defs>
 <linearGradient id="lc-fold-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
@@ -169,15 +273,13 @@ main .lc-nextlink:hover{background:#0b0d0e !important}
       </div>
     </article>
     <article class="lc-doorcard" style="display:flex;flex-direction:column;background:#0b0d0e;box-shadow:0 0 0 1px #3b4044">
-      <div style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a pivot door: one long leaf turns open around a point set in from its edge, then swings back." fill="none">
+      <div class="lc-doorplan" style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><span class="lc-tap" aria-hidden="true">Tap to open</span><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a pivot door: one long leaf turns open around a point set in from its edge, then swings back." fill="none">
 <style>
-.lc-pivot-leaf{transform:rotate(-68deg);animation:lc-pivot-leaf 8s linear infinite}
-@keyframes lc-pivot-leaf{0%,7.5%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}46.25%,61.25%{transform:rotate(-68deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}95%,100%{transform:rotate(0deg)}}
-.lc-pivot-arc{stroke-dasharray:1 2;stroke-dashoffset:0;animation:lc-pivot-arc 8s linear infinite}
-@keyframes lc-pivot-arc{0%,7.5%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}46.25%,61.25%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}95%,100%{stroke-dashoffset:1}}
-.lc-pivot-gap{transform:scaleX(0.625);animation:lc-pivot-gap 8s linear infinite}
-@keyframes lc-pivot-gap{0%{transform:scaleX(0)}7.5%{transform:scaleX(0)}9.438%{transform:scaleX(0)}11.375%{transform:scaleX(0)}13.313%{transform:scaleX(0.001)}15.25%{transform:scaleX(0.002)}17.188%{transform:scaleX(0.007)}19.125%{transform:scaleX(0.017)}21.063%{transform:scaleX(0.037)}23%{transform:scaleX(0.076)}24.938%{transform:scaleX(0.142)}26.875%{transform:scaleX(0.231)}28.813%{transform:scaleX(0.322)}30.75%{transform:scaleX(0.402)}32.688%{transform:scaleX(0.467)}34.625%{transform:scaleX(0.518)}36.563%{transform:scaleX(0.556)}38.5%{transform:scaleX(0.584)}40.438%{transform:scaleX(0.603)}42.375%{transform:scaleX(0.616)}44.313%{transform:scaleX(0.623)}46.25%{transform:scaleX(0.625)}61.25%{transform:scaleX(0.625)}62.938%{transform:scaleX(0.621)}64.625%{transform:scaleX(0.609)}66.313%{transform:scaleX(0.59)}68%{transform:scaleX(0.561)}69.688%{transform:scaleX(0.52)}71.375%{transform:scaleX(0.463)}73.063%{transform:scaleX(0.389)}74.75%{transform:scaleX(0.299)}76.438%{transform:scaleX(0.202)}78.125%{transform:scaleX(0.12)}79.813%{transform:scaleX(0.064)}81.5%{transform:scaleX(0.033)}83.188%{transform:scaleX(0.016)}84.875%{transform:scaleX(0.007)}86.563%{transform:scaleX(0.003)}88.25%{transform:scaleX(0.001)}89.938%{transform:scaleX(0)}91.625%{transform:scaleX(0)}93.313%{transform:scaleX(0)}95%{transform:scaleX(0)}100%{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){[class^="lc-pivot-"]{animation:none!important}}
+/* Shut at 0, turned open at 1. A pivot leaf is the slow one of the four, so
+   it travels a quarter longer than the rest; its arc is drawn on as it turns. */
+.lc-pivot-leaf{transform:rotate(calc(var(--lc-open) * -68deg));transition:transform calc(var(--lc-dur) * 1.25) var(--lc-ease)}
+.lc-pivot-arc{stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--lc-open));transition:stroke-dashoffset calc(var(--lc-dur) * 1.25) var(--lc-ease)}
+.lc-pivot-gap{transform:scaleX(calc(var(--lc-open) * .625));transition:transform calc(var(--lc-dur) * 1.25) cubic-bezier(.72,0,.26,1)}
 </style>
 <defs>
 <linearGradient id="lc-pivot-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
@@ -200,21 +302,17 @@ main .lc-nextlink:hover{background:#0b0d0e !important}
       </div>
     </article>
     <article class="lc-doorcard" style="display:flex;flex-direction:column;background:#0b0d0e;box-shadow:0 0 0 1px #3b4044">
-      <div style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a pair of hinged doors: both leaves swing open from the middle through a quarter turn, then close again." fill="none">
+      <div class="lc-doorplan" style="padding:28px;background:#121517;border-bottom:1px solid #3b4044"><span class="lc-tap" aria-hidden="true">Tap to open</span><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Animated plan of a pair of hinged doors: both leaves swing open from the middle through a quarter turn, then close again." fill="none">
 <style>
-.lc-hinge-leaf1{transform:rotate(-90deg);animation:lc-hinge-leaf1 8s linear infinite}
-@keyframes lc-hinge-leaf1{0%,7.5%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}37.5%,65%{transform:rotate(-90deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}93.75%,100%{transform:rotate(0deg)}}
-.lc-hinge-arc1{stroke-dasharray:1 2;stroke-dashoffset:0;animation:lc-hinge-arc1 8s linear infinite}
-@keyframes lc-hinge-arc1{0%,7.5%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}37.5%,65%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}93.75%,100%{stroke-dashoffset:1}}
-.lc-hinge-gap1{transform-origin:160px 0;transform:scaleX(1);animation:lc-hinge-gap1 8s linear infinite}
-@keyframes lc-hinge-gap1{0%{transform:scaleX(0)}7.5%{transform:scaleX(0)}9%{transform:scaleX(0)}10.5%{transform:scaleX(0)}12%{transform:scaleX(0.001)}13.5%{transform:scaleX(0.004)}15%{transform:scaleX(0.012)}16.5%{transform:scaleX(0.029)}18%{transform:scaleX(0.065)}19.5%{transform:scaleX(0.132)}21%{transform:scaleX(0.245)}22.5%{transform:scaleX(0.392)}24%{transform:scaleX(0.54)}25.5%{transform:scaleX(0.667)}27%{transform:scaleX(0.767)}28.5%{transform:scaleX(0.843)}30%{transform:scaleX(0.899)}31.5%{transform:scaleX(0.94)}33%{transform:scaleX(0.968)}34.5%{transform:scaleX(0.987)}36%{transform:scaleX(0.997)}37.5%{transform:scaleX(1)}65%{transform:scaleX(1)}66.438%{transform:scaleX(0.993)}67.875%{transform:scaleX(0.977)}69.313%{transform:scaleX(0.949)}70.75%{transform:scaleX(0.907)}72.188%{transform:scaleX(0.846)}73.625%{transform:scaleX(0.761)}75.063%{transform:scaleX(0.647)}76.5%{transform:scaleX(0.503)}77.938%{transform:scaleX(0.344)}79.375%{transform:scaleX(0.206)}80.813%{transform:scaleX(0.112)}82.25%{transform:scaleX(0.057)}83.688%{transform:scaleX(0.028)}85.125%{transform:scaleX(0.012)}86.563%{transform:scaleX(0.005)}88%{transform:scaleX(0.002)}89.437%{transform:scaleX(0)}90.875%{transform:scaleX(0)}92.313%{transform:scaleX(0)}93.75%{transform:scaleX(0)}100%{transform:scaleX(0)}}
-.lc-hinge-leaf2{transform:rotate(-90deg);animation:lc-hinge-leaf2 8s linear infinite}
-@keyframes lc-hinge-leaf2{0%,13.125%{transform:rotate(0deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}43.125%,59.375%{transform:rotate(-90deg);animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}88.125%,100%{transform:rotate(0deg)}}
-.lc-hinge-arc2{stroke-dasharray:1 2;stroke-dashoffset:0;animation:lc-hinge-arc2 8s linear infinite}
-@keyframes lc-hinge-arc2{0%,13.125%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}43.125%,59.375%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(0.58,0.02,0.34,1)}88.125%,100%{stroke-dashoffset:1}}
-.lc-hinge-gap2{transform-origin:160px 0;transform:scaleX(1);animation:lc-hinge-gap2 8s linear infinite}
-@keyframes lc-hinge-gap2{0%{transform:scaleX(0)}13.125%{transform:scaleX(0)}14.625%{transform:scaleX(0)}16.125%{transform:scaleX(0)}17.625%{transform:scaleX(0.001)}19.125%{transform:scaleX(0.004)}20.625%{transform:scaleX(0.012)}22.125%{transform:scaleX(0.029)}23.625%{transform:scaleX(0.065)}25.125%{transform:scaleX(0.132)}26.625%{transform:scaleX(0.245)}28.125%{transform:scaleX(0.392)}29.625%{transform:scaleX(0.54)}31.125%{transform:scaleX(0.667)}32.625%{transform:scaleX(0.767)}34.125%{transform:scaleX(0.843)}35.625%{transform:scaleX(0.899)}37.125%{transform:scaleX(0.94)}38.625%{transform:scaleX(0.968)}40.125%{transform:scaleX(0.987)}41.625%{transform:scaleX(0.997)}43.125%{transform:scaleX(1)}59.375%{transform:scaleX(1)}60.813%{transform:scaleX(0.993)}62.25%{transform:scaleX(0.977)}63.688%{transform:scaleX(0.949)}65.125%{transform:scaleX(0.907)}66.563%{transform:scaleX(0.846)}68%{transform:scaleX(0.761)}69.438%{transform:scaleX(0.647)}70.875%{transform:scaleX(0.503)}72.313%{transform:scaleX(0.344)}73.75%{transform:scaleX(0.206)}75.188%{transform:scaleX(0.112)}76.625%{transform:scaleX(0.057)}78.063%{transform:scaleX(0.028)}79.5%{transform:scaleX(0.012)}80.938%{transform:scaleX(0.005)}82.375%{transform:scaleX(0.002)}83.813%{transform:scaleX(0)}85.25%{transform:scaleX(0)}86.688%{transform:scaleX(0)}88.125%{transform:scaleX(0)}100%{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){[class^="lc-hinge-"]{animation:none!important}}
+/* Shut at 0, both leaves through a quarter turn at 1. The pair swings a touch
+   out of step: leaf 1 leads on the way open and waits on the way shut, leaf 2
+   the other way round, which is all the two delays say. */
+.lc-hinge-leaf1{transform:rotate(calc(var(--lc-open) * -90deg));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-trail)}
+.lc-hinge-arc1{stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--lc-open));transition:stroke-dashoffset var(--lc-dur) var(--lc-ease) var(--lc-trail)}
+.lc-hinge-gap1{transform-origin:160px 0;transform:scaleX(var(--lc-open));transition:transform var(--lc-dur) cubic-bezier(.72,0,.26,1) var(--lc-trail)}
+.lc-hinge-leaf2{transform:rotate(calc(var(--lc-open) * -90deg));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-lead)}
+.lc-hinge-arc2{stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--lc-open));transition:stroke-dashoffset var(--lc-dur) var(--lc-ease) var(--lc-lead)}
+.lc-hinge-gap2{transform-origin:160px 0;transform:scaleX(var(--lc-open));transition:transform var(--lc-dur) cubic-bezier(.72,0,.26,1) var(--lc-lead)}
 </style>
 <defs>
 <linearGradient id="lc-hinge-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>

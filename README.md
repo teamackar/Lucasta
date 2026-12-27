@@ -58,13 +58,48 @@ Anything left out is listed below.
 with their content credentials intact.
 
 `Doors.dc.html` does not link to them; it inlines a copy of each (without the C2PA
-metadata block) into the matching card. That is deliberate: the drawings only animate
+metadata block) into the matching card. That is deliberate: the drawings only move
 while their card is hovered, and CSS cannot reach inside an `<img>`, so the SVG has to
-be part of the page. Play and pause are CSS; a small script in the page head rewinds a
-door to shut when the pointer leaves, so each hover starts from closed.
+be part of the page.
+
+The two copies now differ in how they move. The files in `animations/` still run the
+old looping keyframes, so they animate on their own when opened alone. The inlined
+copies have been rewritten as CSS transitions driven by one switch, `--lc-open`, set on
+the card: 0 is shut, 1 is open. Every moving part reads it through `calc()`, so a card
+opens when the switch turns over and shuts by running the same transitions backwards
+from wherever they had reached, without jumping. Each card carries its own switch, so
+one never triggers another. The speed of all four is set in one place, by `--lc-dur` and
+`--lc-stg` on `.lc-doorcard` in the page's own stylesheet.
+
+Three things set the switch: `:hover`, behind `@media (hover:hover)` so a touch screen's
+stuck hover cannot wedge a door open; `:focus-within`; and `.lc-tap-open`, which the
+page's script toggles on tap where there is no hover to read. On a touch screen each
+card shows a "Tap to open" pill until that card has been opened once (`.lc-seen`).
+
+Below 760px the cards leave the grid and stack: each pins just under the fixed header as
+it arrives, tops stepped 12px apart, so the next card rides up and settles on top of the
+last and a sliver of every card underneath stays visible.
+
+Two traps to know before editing the page's inline `<script>`, both of which cost a
+debugging session already:
+
+- The runtime rewrites any camelCase word followed by `=` into an `sc-camel-*` attribute
+  name, anywhere in the source, script included. A line like `var canHover = ...` is
+  silently mangled into something that will not parse. Keep identifiers in inline
+  scripts lower case.
+- The script runs **twice**: once as the browser parses it, and again when the runtime
+  mounts a copy into the head. Anything with a side effect has to be guarded, which is
+  what the `window.lcdoors` flag at the top is for. Unguarded, every tap toggled the
+  card twice and cancelled itself out, which looked exactly like the tap doing nothing.
+
+The tap itself is read from `pointerdown`/`pointerup`, not `click`: Safari on iOS will
+not deliver a click on a plain element like this card to a listener on the document.
+Comparing the two tells a tap apart from the start of a scroll, and `pointerType` decides
+per event whether a finger or a mouse is in play, so a device with both behaves.
 
 To change a drawing, edit it in `animations/`, then paste the new `<svg>` over the old
-one in the matching card in `Doors.dc.html`, keeping its `style` and `aria-label`.
+one in the matching card in `Doors.dc.html`, keeping its `style` and `aria-label`, and
+port its `<style>` block to the transition form the other cards use.
 
 ## Viewing
 
