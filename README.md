@@ -26,6 +26,10 @@ Anything left out is listed below.
 - `animations/door-hinged.svg`
 - `animations/door-lift-and-slide.svg`
 - `animations/door-pivot.svg`
+- `animations/window-casement.svg`
+- `animations/window-fixed.svg`
+- `animations/window-sliding.svg`
+- `animations/window-tilt-and-turn.svg`
 - `image-slot.js`
 - `media/act1-hillside.mp4`
 - `media/act1-poster.jpg`
@@ -52,10 +56,10 @@ Anything left out is listed below.
 - `support.js`
 - `_runtime/` — what runs the pages in a browser; not part of the design
 
-## Door animations
+## Door and window animations
 
-`animations/` holds the four door plans as standalone animated SVGs — the source copies,
-with their content credentials intact.
+`animations/` holds the four door plans and the four window drawings as standalone
+animated SVGs — the source copies, with their content credentials intact.
 
 `Doors.dc.html` does not link to them; it inlines a copy of each (without the C2PA
 metadata block) into the matching card. That is deliberate: the drawings only move
@@ -100,6 +104,44 @@ per event whether a finger or a mouse is in play, so a device with both behaves.
 To change a drawing, edit it in `animations/`, then paste the new `<svg>` over the old
 one in the matching card in `Doors.dc.html`, keeping its `style` and `aria-label`, and
 port its `<style>` block to the transition form the other cards use.
+
+### Windows
+
+`Windows.dc.html` carries the same card as the Doors page — one `--lc-open` switch per
+card, set by hover behind `@media (hover:hover)`, by `:focus-within`, and by
+`.lc-tap-open` on a tap; the same "tap to open" hint; the same stack below 760px; the
+same `--lc-dur`, so both pages run at one speed.
+
+What differs is underneath. These four drawings are SMIL, not CSS: each has a whole
+open-and-shut cycle baked into one clock, with the sash shapes morphing through
+perspective, which no CSS transform can express. Rather than re-cut them, the page
+winds each SVG's clock by hand.
+
+Every `<animate>` in the inlined copies carries `begin="indefinite"`, which is the one
+thing to preserve when editing them. As authored they are `repeatCount="indefinite"`
+with no `begin`, so they start themselves the moment they reach the page and loop for
+ever: a card would sit there opening and shutting on its own, whether or not anyone was
+pointing at it, and pausing them from script only ever caught up after the fact — late
+on a slow load, and not at all if the page re-rendered the node or the script never ran.
+`begin="indefinite"` leaves them inactive instead, so an undriven drawing sits at the
+shut state its own attributes carry, and the script starts them with `beginElement()`
+once it has the clock paused at nought. Nothing moves unless the page moves it. A card whose switch reads 1 winds forward
+to the moment the window stands open; a card let go winds back to zero from wherever it
+had reached, which is what gives the reverse. Every SVG keeps a clock of its own, so no
+card can move another, and nothing moves until the page has wound it.
+
+Two attributes on each inlined `<svg>` drive this:
+
+- `data-open` — the moment, in seconds on that SVG's own clock, at which the window
+  stands open. Taken from the drawing's held frames: casement 3.7, sliding 3.4, tilt and
+  turn 9.3, fixed 4.8.
+- `data-travel` — how long the winding takes, as a multiple of `--lc-dur`. The tilt and
+  turn card performs both of its moves in one pass, so it is given 2; the fixed card is
+  a band of daylight crossing the glass rather than an opening, and reads better a
+  little slower, so it is given 1.25.
+
+Re-cutting a drawing means re-reading its held frames for a new `data-open`. The holds
+are the stretches where no `<animate>` is changing value.
 
 ## Viewing
 
