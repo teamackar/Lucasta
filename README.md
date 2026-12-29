@@ -5,23 +5,33 @@ Anything left out is listed below.
 
 ## Contents
 
+Nine pages, two shared components, and what they use. `Home.dc.html` is the
+home page; `index.html` only forwards `/` to it, so a web server opens the
+site at its root. Everything here is linked from the site: the draft and
+variant pages that came with the export have been removed.
+
+### Pages
+
 - `About.dc.html`
 - `Contact.dc.html`
 - `Doors.dc.html`
 - `Facades and Railings.dc.html`
-- `Home Black.dc.html`
-- `Home Dark Grey.dc.html`
 - `Home.dc.html`
 - `How It Works.dc.html`
 - `Interior Glass.dc.html`
-- `Lucasta Scroll Story v2.dc.html`
-- `Lucasta Scroll Story.dc.html`
-- `Lucasta Website v2.dc.html`
-- `Lucasta Website.dc.html`
 - `Performance.dc.html`
-- `SiteFooter.dc.html`
-- `SiteHeader.dc.html`
 - `Windows.dc.html`
+
+### Shared components
+
+- `SiteHeader.dc.html`
+- `SiteFooter.dc.html`
+
+### Animation sources
+
+The drawings are inlined into `Doors.dc.html` and `Windows.dc.html`; these are
+the standalone originals, kept as source and not loaded by any page.
+
 - `animations/door-folding.svg`
 - `animations/door-hinged.svg`
 - `animations/door-lift-and-slide.svg`
@@ -30,7 +40,11 @@ Anything left out is listed below.
 - `animations/window-fixed.svg`
 - `animations/window-sliding.svg`
 - `animations/window-tilt-and-turn.svg`
-- `image-slot.js`
+
+### Media
+
+- `media/Portrait_vid1.mp4`
+- `media/Portrait_vid2.mp4`
 - `media/act1-hillside.mp4`
 - `media/act1-poster.jpg`
 - `media/act2-dusk.mp4`
@@ -46,15 +60,18 @@ Anything left out is listed below.
 - `media/main-windows.jpg`
 - `media/place-home.jpg`
 - `media/place-work.jpg`
-- `media/thumb-doors.jpg`
 - `media/thumb-facades.jpg`
 - `media/thumb-fluted.jpg`
 - `media/thumb-partitions.jpg`
 - `media/thumb-railings.jpg`
 - `media/thumb-windows.jpg`
 - `media/windows-2.jpg`
-- `support.js`
-- `_runtime/` — what runs the pages in a browser; not part of the design
+
+### Supporting files
+
+- `index.html` — redirect to the home page
+- `support.js` — renders the `.dc.html` pages in the browser
+- `_runtime/` — what runs the pages from `file://`; not part of the design
 
 ## Door and window animations
 
@@ -145,8 +162,8 @@ are the stretches where no `<animate>` is changing value.
 
 ## Viewing
 
-Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
-`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+Serve the folder (for example `python3 -I -m http.server`) and open `/`, which forwards to the home page. Or double-click a page to open it from the folder. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files. They were frozen at export, but every edit since has been written back into them, so a page opened from the folder matches the source. **Any further edit to a `.dc.html` file must be mirrored into `_runtime/files/<name>.dc.html.js`, or the `file://` view will silently show the old page.** Files over 8 MB have no copy, and copies stop at 128 MB in all.
 After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -I -m http.server`) and open the page through it.
 A page that relies on the editor, or calls Claude, may not run from a folder.
 
