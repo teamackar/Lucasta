@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <title>Contact | Lucasta</title>
-<meta name="description" content="Lucasta showrooms in Raipur, Bilaspur and Jagdalpur, with phone numbers, directions and WhatsApp.">
+<meta name="description" content="Lucasta showrooms in Raipur, Bilaspur and Jagdalpur, with phone numbers, directions and an enquiry form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -54,7 +54,150 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 .lc-listlink:hover{color:#5b6266 !important}
 .lc-cta-sm{font:500 12px/1 'Archivo',sans-serif !important;letter-spacing:.06em !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 18px !important;text-decoration:none}
 .lc-cta-sm:hover{background:#A8A59D !important;color:#111315 !important}
+/* Five-step enquiry questionnaire on this page. Named apart from the shared
+   lc-* set so the copies of that set inside SiteHeader and SiteFooter cannot
+   reach it. Hover is gated behind a hover-capable pointer, or a tapped option
+   on a phone keeps the hover look after the step moves on. */
+.lc-quiz{max-width:720px}
+.lc-qhead{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.lc-qstep{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A59D}
+.lc-qdots{display:flex;gap:6px}
+.lc-qdots i{width:7px;height:7px;background:rgba(234,231,224,.22);transition:background .25s ease}
+.lc-quiz[data-step="1"] .lc-qdots i:nth-child(-n+1),
+.lc-quiz[data-step="2"] .lc-qdots i:nth-child(-n+2),
+.lc-quiz[data-step="3"] .lc-qdots i:nth-child(-n+3),
+.lc-quiz[data-step="4"] .lc-qdots i:nth-child(-n+4),
+.lc-quiz[data-step="5"] .lc-qdots i:nth-child(-n+5){background:#EAE7E0}
+.lc-qpane{display:none}
+.lc-quiz[data-step="1"] .lc-qpane[data-n="1"],
+.lc-quiz[data-step="2"] .lc-qpane[data-n="2"],
+.lc-quiz[data-step="3"] .lc-qpane[data-n="3"],
+.lc-quiz[data-step="4"] .lc-qpane[data-n="4"],
+.lc-quiz[data-step="5"] .lc-qpane[data-n="5"]{display:block}
+.lc-qtitle{margin:0;font:300 clamp(28px,3.2vw,44px)/1.05 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.015em}
+.lc-qsub{margin:10px 0 24px;font:400 16px/1.55 'Archivo',sans-serif;color:#A8A59D}
+.lc-qopts{display:flex;flex-direction:column;gap:10px}
+.lc-qopt{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:17px 20px;text-align:left;cursor:pointer;background:#0c0d0e;color:#EAE7E0;border:1px solid rgba(234,231,224,.14);border-radius:0;font:400 clamp(16px,1.3vw,18px)/1.3 'Archivo',sans-serif;-webkit-tap-highlight-color:transparent;transition:background .18s ease,border-color .18s ease}
+.lc-qnum{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid rgba(234,231,224,.22);font:500 11px/1 'IBM Plex Mono',monospace;color:#A8A59D;transition:background .18s ease,color .18s ease,border-color .18s ease}
+@media (hover:hover){
+  .lc-qopt:hover{background:#202427;border-color:rgba(234,231,224,.45)}
+  .lc-qopt:hover .lc-qnum{color:#111315;background:#EAE7E0;border-color:#EAE7E0}
+  .lc-qback:hover{color:#EAE7E0}
+}
+.lc-qopt[aria-pressed="true"]{border-color:#EAE7E0}
+.lc-qopt[aria-pressed="true"] .lc-qnum{color:#111315;background:#EAE7E0;border-color:#EAE7E0}
+.lc-qopt:focus-visible{outline:2px solid #EAE7E0;outline-offset:2px}
+.lc-qfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(234,231,224,.14)}
+.lc-qback{padding:0;border:0;background:none;cursor:pointer;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A59D}
+.lc-quiz[data-step="1"] .lc-qback{visibility:hidden}
+.lc-qnote{font:400 12px/1.4 'IBM Plex Mono',monospace;color:#7a8084}
+.lc-field{display:flex;flex-direction:column;gap:7px;font:400 13px/1.3 'Archivo',sans-serif;color:#A8A59D}
+.lc-fields{display:flex;flex-direction:column;gap:18px}
+.lc-input{width:100%;box-sizing:border-box;padding:13px 14px;background:#0c0d0e;color:#EAE7E0;border:1px solid rgba(234,231,224,.22);border-radius:0;font:400 16px/1.4 'Archivo',sans-serif}
+.lc-input:focus-visible{outline:2px solid #EAE7E0;outline-offset:2px}
+textarea.lc-input{resize:vertical;min-height:88px}
+.lc-send{align-self:flex-start;display:flex;align-items:center;gap:10px;margin-top:4px;padding:16px 22px;border:0;cursor:pointer;font:500 14px/1 'Archivo',sans-serif;color:#111315;background:#EAE7E0}
+.lc-send:hover{background:#C9C6BE}
 </style>
+<script>
+(function () {
+  /* The five-step enquiry questionnaire.
+
+     Three traps this project has already hit, so, in order: every identifier
+     here is lower case, because the runtime rewrites any camelCase name
+     followed by an equals sign, even inside an inline script, into an
+     attribute and breaks the parse. The guard is needed because the runtime
+     mounts a second copy of this script, which would otherwise bind every
+     listener twice and make each tap count as two. And the panel is painted
+     from state through an observer rather than once at load, because on a
+     slow first load the runtime can mount it long after this script runs.
+
+     Answers live here rather than in hidden inputs so a re-render cannot
+     quietly drop them. */
+  if (window.lcquiz) return;
+  window.lcquiz = 1;
+
+  var last = 5;
+  var at = 1;
+  var said = {};
+
+  function box() { return document.getElementById('lc-quiz'); }
+
+  function paint() {
+    var q = box();
+    if (!q) return;
+    if (q.getAttribute('data-step') !== String(at)) q.setAttribute('data-step', String(at));
+    var now = q.querySelector('.lc-qnow');
+    var label = (at < 10 ? '0' : '') + at;
+    /* Only write when it differs: the observer below watches childList, and
+       rewriting the same text would otherwise wake it every frame. */
+    if (now && now.textContent !== label) now.textContent = label;
+    var opts = q.querySelectorAll('.lc-qopt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = said[opts[i].getAttribute('data-field')] === opts[i].getAttribute('data-value');
+      opts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function go(n) {
+    at = n < 1 ? 1 : (n > last ? last : n);
+    paint();
+    var q = box();
+    if (q && q.scrollIntoView) q.scrollIntoView({ block: 'nearest' });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var opt = t.closest('.lc-qopt');
+    if (opt) {
+      said[opt.getAttribute('data-field')] = opt.getAttribute('data-value');
+      go(at + 1);
+      return;
+    }
+    if (t.closest('.lc-qback')) go(at - 1);
+  });
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || form.id !== 'lc-enquiry') return;
+    e.preventDefault();
+    function val(n) {
+      var f = form.elements[n];
+      return f && f.value ? f.value.trim() : '';
+    }
+    /* No server to post to, so the answers go to the visitor's mail app.
+       Replace this with a fetch() once there is an endpoint to receive it. */
+    var lines = ['Name: ' + val('name'),
+                 'Phone: ' + val('phone'),
+                 '',
+                 'Planning: ' + (said.planning || '-'),
+                 'Stage: ' + (said.stage || '-'),
+                 'Openings: ' + (said.count || '-'),
+                 'Nearest showroom: ' + (said.showroom || '-')];
+    var extra = val('about');
+    if (extra) lines.push('', extra);
+    var who = val('name') || 'the website';
+    window.location.href = 'mailto:rathibuildmart@gmail.com'
+      + '?subject=' + encodeURIComponent('Lucasta enquiry from ' + who)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+  }, true);
+
+  var queued = false;
+  function sweep() { queued = false; paint(); }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(sweep);
+  }
+  schedule();
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  } else {
+    setInterval(sweep, 250);
+  }
+})();
+</script>
 </helmet>
 <div style="background:#111315;color:#EAE7E0;overflow-x:clip">
 <dc-import name="SiteHeader" current="contact" hint-size="100%,72px"></dc-import>
@@ -90,9 +233,70 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
       <a class="lc-contactlink" href="https://maps.app.goo.gl/M9a6ZwHMtCVB2L1W6" target="_blank" rel="noopener" style="padding-top:18px;border-top:1px solid rgba(234,231,224,.16);display:flex;justify-content:space-between;font:400 17px/1.2 'Archivo',sans-serif"><span>Directions</span><span style="color:#A8A59D">Open map →</span></a>
     </div>
   </div>
-  <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
-    <a class="lc-btn-block" href="https://wa.me/918518882010?text=Hello%20Lucasta%2C%20I%27d%20like%20to%20talk%20about%20an%20opening%20in%20my%20project." target="_blank" rel="noopener" style="background:#EAE7E0;color:#111315;padding:28px clamp(24px,3vw,40px);display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif" style-hover="background:#C9C6BE"><span>WhatsApp a photo of your opening</span><span>→</span></a>
-    <a class="lc-btn-block-outline" href="mailto:rathibuildmart@gmail.com?subject=Lucasta%20enquiry" style="box-shadow:inset 0 0 0 1px rgba(234,231,224,.5);padding:28px clamp(24px,3vw,40px);display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif" style-hover="background:#16191b"><span>Email drawings or sizes</span><span>→</span></a>
+  <div style="margin-top:14px;background:#16191b;padding:clamp(24px,3.4vw,48px);box-shadow:0 0 0 1px #3b4044">
+    <div class="lc-quiz" id="lc-quiz" data-step="1">
+      <div class="lc-qhead">
+        <span class="lc-qstep">Step <span class="lc-qnow">01</span> of 05</span>
+        <span class="lc-qdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="lc-qpane" data-n="1">
+        <h3 class="lc-qtitle">What are you planning?</h3>
+        <p class="lc-qsub">Pick the closest. We can sort out the detail on the call.</p>
+        <div class="lc-qopts">
+          <button class="lc-qopt" type="button" data-field="planning" data-value="Windows" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">1</span><span>Windows</span></button>
+          <button class="lc-qopt" type="button" data-field="planning" data-value="Doors" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">2</span><span>Doors</span></button>
+          <button class="lc-qopt" type="button" data-field="planning" data-value="Railings and facades" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">3</span><span>Railings and facades</span></button>
+          <button class="lc-qopt" type="button" data-field="planning" data-value="Interior glass" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Interior glass</span></button>
+        </div>
+      </div>
+      <div class="lc-qpane" data-n="2">
+        <h3 class="lc-qtitle">How far along is it?</h3>
+        <p class="lc-qsub">It tells us whether to talk sizes or ideas.</p>
+        <div class="lc-qopts">
+          <button class="lc-qopt" type="button" data-field="stage" data-value="Still on paper" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">1</span><span>Still on paper</span></button>
+          <button class="lc-qopt" type="button" data-field="stage" data-value="Walls up, openings ready" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">2</span><span>Walls up, openings ready</span></button>
+          <button class="lc-qopt" type="button" data-field="stage" data-value="Replacing what is there" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">3</span><span>Replacing what is there</span></button>
+          <button class="lc-qopt" type="button" data-field="stage" data-value="Only after prices" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Only after prices</span></button>
+        </div>
+      </div>
+      <div class="lc-qpane" data-n="3">
+        <h3 class="lc-qtitle">How many openings?</h3>
+        <p class="lc-qsub">A rough count is enough.</p>
+        <div class="lc-qopts">
+          <button class="lc-qopt" type="button" data-field="count" data-value="One to five" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">1</span><span>One to five</span></button>
+          <button class="lc-qopt" type="button" data-field="count" data-value="Six to fifteen" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">2</span><span>Six to fifteen</span></button>
+          <button class="lc-qopt" type="button" data-field="count" data-value="Sixteen to forty" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">3</span><span>Sixteen to forty</span></button>
+          <button class="lc-qopt" type="button" data-field="count" data-value="More than forty" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>More than forty</span></button>
+        </div>
+      </div>
+      <div class="lc-qpane" data-n="4">
+        <h3 class="lc-qtitle">Which showroom is nearest?</h3>
+        <p class="lc-qsub">We will put you with the team that covers it.</p>
+        <div class="lc-qopts">
+          <button class="lc-qopt" type="button" data-field="showroom" data-value="Raipur" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">1</span><span>Raipur</span></button>
+          <button class="lc-qopt" type="button" data-field="showroom" data-value="Bilaspur" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">2</span><span>Bilaspur</span></button>
+          <button class="lc-qopt" type="button" data-field="showroom" data-value="Jagdalpur" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">3</span><span>Jagdalpur</span></button>
+          <button class="lc-qopt" type="button" data-field="showroom" data-value="Somewhere else" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Somewhere else</span></button>
+        </div>
+      </div>
+      <div class="lc-qpane" data-n="5">
+        <h3 class="lc-qtitle">Where should we call you?</h3>
+        <p class="lc-qsub">Photos and rough sizes can follow on the call.</p>
+        <!-- required="required", not required="": the runtime turns attributes
+             into React props, and an empty string is falsy, so required="" is
+             dropped and the browser never validates the field. -->
+        <form id="lc-enquiry" class="lc-fields">
+          <label class="lc-field"><span>Name</span><input class="lc-input" type="text" name="name" autocomplete="name" required="required"></label>
+          <label class="lc-field"><span>Phone</span><input class="lc-input" type="tel" name="phone" autocomplete="tel" inputmode="tel" required="required"></label>
+          <label class="lc-field"><span>Anything else (optional)</span><textarea class="lc-input" name="about" rows="3"></textarea></label>
+          <button class="lc-send" type="submit">Send enquiry <span aria-hidden="true">&#8594;</span></button>
+        </form>
+      </div>
+      <div class="lc-qfoot">
+        <button class="lc-qback" type="button">&#8592; Back</button>
+        <span class="lc-qnote">We use this only to call you back. No lists, no forwarding.</span>
+      </div>
+    </div>
   </div>
   </div>
 </section>
@@ -125,38 +329,38 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
   </div>
   </div>
 </section>
-<section data-screen-label="Questions" style="scroll-margin-top:72px;background:#EAE7E0;color:#111315">
+<section data-screen-label="Questions" style="scroll-margin-top:72px;background:#000000;color:#EAE7E0">
   <div style="max-width:1360px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px)">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px clamp(32px,5vw,88px);align-items:start">
   <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Before<br>you ask</h2>
-  <div style="border-top:2px solid #111315">
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+  <div style="border-top:2px solid #EAE7E0">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">Will it leak in the monsoon?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">A good frame expects some water and drains it back outside. Leaks more often start around the frame than in it, where it meets the wall, so the sealing on site matters as much as the window.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">A good frame expects some water and drains it back outside. Leaks more often start around the frame than in it, where it meets the wall, so the sealing on site matters as much as the window.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">Which window suits a west-facing room?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">Start with the glass. Low-E glass does more against afternoon heat than any way of opening. After that, casement seals tighter and opens fully, while sliding is better where a sash would hit furniture or a walkway.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">Start with the glass. Low-E glass does more against afternoon heat than any way of opening. After that, casement seals tighter and opens fully, while sliding is better where a sash would hit furniture or a walkway.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">How much quieter will the room be?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">It depends on the glass, the seals and the wall around them. For a noisy road, ask for acoustic laminated glass in a casement or fixed window, since those close tighter than a standard slider. We can compare options once we know the room.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">It depends on the glass, the seals and the wall around them. For a noisy road, ask for acoustic laminated glass in a casement or fixed window, since those close tighter than a standard slider. We can compare options once we know the room.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">How do I look after them when there is this much dust?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">Wash frames and glass with mild soap and water, vacuum the sliding tracks, and keep the small drain slots clear before the rains. Skip abrasive pads and strong solvents.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">Wash frames and glass with mild soap and water, vacuum the sliding tracks, and keep the small drain slots clear before the rains. Skip abrasive pads and strong solvents.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">Is a glass railing safe?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">Railings use safety glass, and the thickness and fixing are chosen for the height, the span and what it is fixed to. That is why we look at the slab edge before recommending one.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">Railings use safety glass, and the thickness and fixing are chosen for the height, the span and what it is fixed to. That is why we look at the slab edge before recommending one.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">Do I need drawings for a quotation?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">No. Photos, rough sizes and your city are enough for a first conversation. Final sizes are taken on site.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">No. Photos, rough sizes and your city are enough for a first conversation. Final sizes are taken on site.</p>
     </details>
-    <details style="border-bottom:1px solid rgba(17,19,21,.2)">
+    <details style="border-bottom:1px solid rgba(234,231,224,.2)">
       <summary style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 clamp(19px,1.6vw,23px)/1.3 'Archivo',sans-serif;font-stretch:106%">What decides the price and the timing?<span class="lcPlus" aria-hidden="true" style="flex:none;font:300 28px/1 'Archivo',sans-serif">+</span></summary>
-      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#333839">Size, system, glass, finish and hardware. A fixed window and a folding door of the same width are very different jobs, so we quote each opening separately. Ask for the delivery date with your quotation.</p>
+      <p style="margin:0;padding:0 48px 28px 0;max-width:680px;font:400 16px/1.65 'Archivo',sans-serif;color:#C9C6BE">Size, system, glass, finish and hardware. A fixed window and a folding door of the same width are very different jobs, so we quote each opening separately. Ask for the delivery date with your quotation.</p>
     </details>
   </div>
   </div>
