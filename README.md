@@ -5,7 +5,7 @@ Anything left out is listed below.
 
 ## Contents
 
-Nine pages, two shared components, and what they use. `Home.dc.html` is the
+Ten pages, two shared components, and what they use. `Home.dc.html` is the
 home page; `index.html` only forwards `/` to it, so a web server opens the
 site at its root. Everything here is linked from the site: the draft and
 variant pages that came with the export have been removed.
@@ -19,6 +19,7 @@ variant pages that came with the export have been removed.
 - `Home.dc.html`
 - `How It Works.dc.html`
 - `Interior Glass.dc.html`
+- `Partitions.dc.html`
 - `Performance.dc.html`
 - `Windows.dc.html`
 
@@ -29,8 +30,9 @@ variant pages that came with the export have been removed.
 
 ### Animation sources
 
-The drawings are inlined into `Doors.dc.html` and `Windows.dc.html`; these are
-the standalone originals, kept as source and not loaded by any page.
+The drawings are inlined into `Doors.dc.html`, `Windows.dc.html` and
+`Partitions.dc.html`; these are the standalone originals, kept as source and not
+loaded by any page.
 
 - `animations/door-folding.svg`
 - `animations/door-hinged.svg`
@@ -40,6 +42,11 @@ the standalone originals, kept as source and not loaded by any page.
 - `animations/window-fixed.svg`
 - `animations/window-sliding.svg`
 - `animations/window-tilt-and-turn.svg`
+- `animations/partition-telescopic.svg`
+- `animations/partition-sliding.svg`
+- `animations/partition-bi-fold.svg`
+- `animations/partition-synchronised.svg`
+- `animations/partition-shower-cubicle.svg`
 
 ### Media
 
@@ -73,15 +80,16 @@ the standalone originals, kept as source and not loaded by any page.
 - `support.js` — renders the `.dc.html` pages in the browser
 - `_runtime/` — what runs the pages from `file://`; not part of the design
 
-## Door and window animations
+## Door, window and partition animations
 
-`animations/` holds the four door plans and the four window drawings as standalone
-animated SVGs — the source copies, with their content credentials intact.
+`animations/` holds the four door plans, the four window drawings and the five
+partition plans as standalone animated SVGs — the source copies, with their content
+credentials intact.
 
-`Doors.dc.html` does not link to them; it inlines a copy of each (without the C2PA
-metadata block) into the matching card. That is deliberate: the drawings only move
-while their card is hovered, and CSS cannot reach inside an `<img>`, so the SVG has to
-be part of the page.
+The pages do not link to them; each inlines a copy of every drawing it needs (without
+the C2PA metadata block) into the matching card. That is deliberate: the drawings only
+move while their card is hovered, and CSS cannot reach inside an `<img>`, so the SVG
+has to be part of the page.
 
 The two copies now differ in how they move. The files in `animations/` still run the
 old looping keyframes, so they animate on their own when opened alone. The inlined
@@ -89,8 +97,17 @@ copies have been rewritten as CSS transitions driven by one switch, `--lc-open`,
 the card: 0 is shut, 1 is open. Every moving part reads it through `calc()`, so a card
 opens when the switch turns over and shuts by running the same transitions backwards
 from wherever they had reached, without jumping. Each card carries its own switch, so
-one never triggers another. The speed of all four is set in one place, by `--lc-dur` and
-`--lc-stg` on `.lc-doorcard` in the page's own stylesheet.
+one never triggers another. The speed is set in one place per page, by `--lc-dur` and
+`--lc-stg` on `.lc-doorcard` or `.lc-partcard` in that page's own stylesheet.
+
+`Partitions.dc.html` works exactly the same way, on `.lc-partcard`. Two things there
+are worth knowing. The middle leaf of the telescopic plan hangs back for the first
+third of the travel and then catches up — that lag is the carrier picking it up, and
+its delay is a fixed fraction of `--lc-dur` rather than a reading of the switch, so it
+is there in both directions. And the shower cubicle was drawn with its water running
+behind a shut screen; on the page the water is on the switch with everything else, so
+it shows while the screen is open. Without that, the card would trickle away on its
+own in a page where nothing moves unless it is asked to.
 
 Three things set the switch: `:hover`, behind `@media (hover:hover)` so a touch screen's
 stuck hover cannot wedge a door open; `:focus-within`; and `.lc-tap-open`, which the

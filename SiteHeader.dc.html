@@ -50,7 +50,7 @@
     <a class="lc-logo" href="Home.dc.html" aria-label="Lucasta home" style="flex:none;font:500 15px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:.38em">LUCASTA</a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
       <nav aria-label="Main" style="display:flex;align-items:center;gap:26px;margin-left:auto">
-        <sc-for list="{{ links }}" as="n" hint-placeholder-count="7">
+        <sc-for list="{{ links }}" as="n" hint-placeholder-count="8">
           <a class="lc-navlink" href="{{ n.href }}" aria-current="{{ n.cur }}" style="font:400 14px/1 'Archivo',sans-serif;padding:8px 0;border-bottom:1px solid {{ n.line }}">{{ n.label }}</a>
         </sc-for>
       </nav>
@@ -64,7 +64,7 @@
   </div>
   <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
     <nav aria-label="Main" style="background:#111315;padding:8px clamp(20px,3.4vw,52px) 28px;max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box">
-      <sc-for list="{{ links }}" as="n" hint-placeholder-count="7">
+      <sc-for list="{{ links }}" as="n" hint-placeholder-count="8">
         <a class="lc-navlink-m" href="{{ n.href }}" aria-current="{{ n.cur }}" style="display:block;padding:16px 0;border-bottom:1px solid rgba(234,231,224,.14);font:400 22px/1.1 'Archivo',sans-serif;font-stretch:108%">{{ n.label }}</a>
       </sc-for>
     </nav>
@@ -72,7 +72,7 @@
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"current":{"editor":null,"default":""},"film":{"editor":null,"default":false}}'>
-const LINKS = [{"id": "windows", "label": "Windows", "href": "Windows.dc.html"}, {"id": "doors", "label": "Doors", "href": "Doors.dc.html"}, {"id": "facades", "label": "Facades and railings", "href": "Facades%20and%20Railings.dc.html"}, {"id": "glass", "label": "Interior glass", "href": "Interior%20Glass.dc.html"}, {"id": "performance", "label": "Performance", "href": "Performance.dc.html"}, {"id": "how", "label": "How it works", "href": "How%20It%20Works.dc.html"}, {"id": "about", "label": "About", "href": "About.dc.html"}];
+const LINKS = [{"id": "windows", "label": "Windows", "href": "Windows.dc.html"}, {"id": "doors", "label": "Doors", "href": "Doors.dc.html"}, {"id": "facades", "label": "Facades and railings", "href": "Facades%20and%20Railings.dc.html"}, {"id": "partitions", "label": "Partitions", "href": "Partitions.dc.html"}, {"id": "glass", "label": "Interior glass", "href": "Interior%20Glass.dc.html"}, {"id": "performance", "label": "Performance", "href": "Performance.dc.html"}, {"id": "how", "label": "How it works", "href": "How%20It%20Works.dc.html"}, {"id": "about", "label": "About", "href": "About.dc.html"}];
 class Component extends DCLogic {
   state = { w: window.innerWidth, open: false, solid: false };
   componentDidMount(){

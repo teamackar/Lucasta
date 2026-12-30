@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <title>Interior glass | Lucasta</title>
-<meta name="description" content="Framed glass partitions, interior glass doors, and clear, frosted and fluted glass compared.">
+<meta name="description" content="Fabric, fluted, frosted and clear glass compared, and where each one works in a home or an office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
   </div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:28px">
     <div role="group" aria-label="Choose a glass" style="display:flex;border:1px solid rgba(234,231,224,.5)">
-      <sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+      <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
         <button class="lc-toggle" type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height:50px;padding:0 22px;border:0;cursor:pointer;font:500 15px/1 'Archivo',sans-serif;background:{{ o.bg }};color:{{ o.ink }}">{{ o.name }}</button>
       </sc-for>
     </div>
@@ -133,12 +133,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const GLASS = [
-  { name: 'Clear', css: 'background:transparent', text: 'Clear hides nothing. Choose it when you want one large space that simply sounds and smells like two.' },
-  { name: 'Frosted', css: 'backdrop-filter:blur(16px) brightness(1.12);-webkit-backdrop-filter:blur(16px) brightness(1.12);background:rgba(234,231,224,.2)', text: 'Frosted leaves light and colour, and very little shape. The most private of the three.' },
-  { name: 'Fluted', css: 'backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,rgba(255,255,255,.03) 6px,rgba(0,0,0,.24) 11px,rgba(255,255,255,.2) 13px)', text: 'Fluted breaks a person into soft vertical bands. You can tell someone is there, but not what they are doing.' }
+  { name: 'Fabric', css: 'backdrop-filter:blur(7px) brightness(1.06);-webkit-backdrop-filter:blur(7px) brightness(1.06);background:repeating-linear-gradient(0deg,rgba(234,231,224,.16) 0 1px,rgba(234,231,224,.05) 1px 3px),repeating-linear-gradient(90deg,rgba(234,231,224,.16) 0 1px,rgba(234,231,224,.05) 1px 3px),rgba(234,231,224,.12)', text: 'Fabric lays a woven texture inside the glass. Shapes go quiet and the light stays warm, so it suits a wall you look at as much as through.' },
+  { name: 'Fluted', css: 'backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,rgba(255,255,255,.03) 6px,rgba(0,0,0,.24) 11px,rgba(255,255,255,.2) 13px)', text: 'Fluted breaks a person into soft vertical bands. You can tell someone is there, but not what they are doing.' },
+  { name: 'Frosted', css: 'backdrop-filter:blur(16px) brightness(1.12);-webkit-backdrop-filter:blur(16px) brightness(1.12);background:rgba(234,231,224,.2)', text: 'Frosted leaves light and colour, and very little shape. The most private of the four.' },
+  { name: 'Clear glass', css: 'background:transparent', text: 'Clear hides nothing. Choose it when you want one large space that simply sounds and smells like two.' }
 ];
 class Component extends DCLogic {
-  state = { i: 2 };
+  state = { i: 1 };
   renderVals(){
     const i = this.state.i;
     return { glass: GLASS[i].css, text: GLASS[i].text,

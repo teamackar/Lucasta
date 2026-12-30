@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="80885ec8-3b4e-47b6-949f-b00d43144f40"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Partitions | Lucasta</title>
+<meta name="description" content="Framed glass partitions, interior glass doors, and clear, frosted and fluted glass compared.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111315;color:#EAE7E0;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:#EAE7E0;color:#111315}
+details summary::-webkit-details-marker{display:none}
+details summary{list-style:none;cursor:pointer}
+details[open] .lcPlus{transform:rotate(45deg)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* Lucasta link + button styles.
+   These live in a stylesheet (not only in inline style attributes) so the
+   logo, the header CTA and the other links keep their type and colour even
+   if a build step strips static inline styles. */
+.lc-logo{flex:none;font:500 15px/1 'Archivo',sans-serif !important;font-stretch:125% !important;letter-spacing:.38em !important;color:#EAE7E0 !important;text-decoration:none}
+.lc-cta{display:inline-block;font:500 13px/1 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 16px !important;text-decoration:none}
+.lc-cta:hover{background:#C9C6BE !important}
+.lc-navlink{font:400 14px/1 'Archivo',sans-serif !important;padding:8px 0 !important;text-decoration:none}
+.lc-navlink-m{display:block;font:400 22px/1.1 'Archivo',sans-serif !important;font-stretch:108% !important;padding:16px 0 !important;border-bottom:1px solid rgba(234,231,224,.14) !important;text-decoration:none}
+.lc-menubtn{font:500 13px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;background:transparent !important;border:1px solid rgba(234,231,224,.5) !important;padding:12px 13px !important;cursor:pointer}
+.lc-textlink{font:500 15px/1.3 'Archivo',sans-serif !important;padding:4px 0 !important;border-bottom:1px solid currentColor !important;text-decoration:none}
+.lc-btn-solid{font:500 14px/1 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:17px 22px !important;text-decoration:none}
+.lc-btn-solid:hover{background:#C9C6BE !important;color:#111315 !important}
+.lc-btn-outline{font:500 14px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;padding:16px 22px !important;border:1px solid rgba(234,231,224,.6) !important;text-decoration:none}
+.lc-btn-outline:hover{background:#202427 !important}
+.lc-btn-hero{display:flex;align-items:center;gap:12px;font:500 13px/1 'Archivo',sans-serif !important;letter-spacing:.04em !important;color:#111315 !important;background:#EAE7E0 !important;padding:16px 22px !important;text-decoration:none}
+.lc-btn-hero:hover{background:#A8A59D !important;color:#111315 !important}
+.lc-btn-invert{font:500 15px/1 'Archivo',sans-serif !important;color:#EAE7E0 !important;background:#111315 !important;padding:18px 24px !important;text-decoration:none}
+.lc-btn-invert:hover{background:#2e3336 !important}
+.lc-btn-block{display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif !important;color:#111315 !important;background:#EAE7E0 !important;padding:28px clamp(24px,3vw,40px) !important;text-decoration:none}
+.lc-btn-block:hover{background:#C9C6BE !important;color:#111315 !important}
+.lc-btn-block-outline{display:flex;justify-content:space-between;gap:16px;font:500 18px/1.3 'Archivo',sans-serif !important;box-shadow:inset 0 0 0 1px rgba(234,231,224,.5) !important;padding:28px clamp(24px,3vw,40px) !important;text-decoration:none}
+.lc-btn-block-outline:hover{background:#16191b !important}
+.lc-footlink{font:400 15px/1.35 'Archivo',sans-serif !important;color:#C9C6BE !important;text-decoration:none}
+.lc-footlink:hover{color:#fff !important}
+.lc-contactlink{font:400 17px/1.2 'Archivo',sans-serif !important;text-decoration:none}
+.lc-toggle{height:50px !important;padding:0 22px !important;border:0 !important;cursor:pointer;font:500 15px/1 'Archivo',sans-serif !important}
+.lc-nextlink{display:block;border-top:1px solid rgba(234,231,224,.16) !important;background:#0c0d0e !important;text-decoration:none}
+.lc-nextlink:hover{background:#16191b !important}
+.lc-listlink{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0 !important;border-bottom:1px solid rgba(17,19,21,.18) !important;text-decoration:none}
+.lc-listlink:hover{color:#5b6266 !important}
+.lc-cta-sm{font:500 12px/1 'Archivo',sans-serif !important;letter-spacing:.06em !important;color:#111315 !important;background:#EAE7E0 !important;padding:13px 18px !important;text-decoration:none}
+.lc-cta-sm:hover{background:#A8A59D !important;color:#111315 !important}
+
+/* ── The five plans ──────────────────────────────────────────────────────
+   The same machinery the doors page uses. Each card carries one switch,
+   --lc-open, which a hover, a keyboard focus or a tap sets to 1, and every
+   moving part of that card's drawing reads the switch through calc(). One
+   switch per card is what keeps the five independent of one another, and
+   because the parts are transitions rather than keyframes they run backwards
+   by themselves the moment the switch returns to 0 — no second animation to
+   write and nothing to reset.
+   The drawings arrived as looping animations. Only their open positions are
+   kept here; the loops are gone, so nothing on this page moves until the
+   reader asks it to. */
+.lc-partcard{--lc-open:0;--lc-dur:.54s;--lc-stg:.13s;--lc-ease:cubic-bezier(.33,0,.12,1)}
+@media (hover:hover){.lc-partcard:hover{--lc-open:1}}
+.lc-partcard:focus-within,.lc-partcard.lc-tap-open{--lc-open:1}
+/* Three delays the plans share. A transition takes its delay from the state it
+   is moving to, so reading the switch gives a delay in one direction only:
+   --lc-lead holds a part back on the way open, --lc-trail and --lc-settle hold
+   it back on the way shut, by the stagger and by a whole travel. */
+.lc-partcard{--lc-lead:calc(var(--lc-open) * var(--lc-stg));--lc-trail:calc((1 - var(--lc-open)) * var(--lc-stg));--lc-settle:calc((1 - var(--lc-open)) * var(--lc-dur))}
+@media (prefers-reduced-motion:reduce){.lc-partcard *{transition-duration:1ms!important;transition-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important}}
+.lc-partgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;padding:14px;background:#202427;box-shadow:inset 0 0 0 1px #3b4044}
+.lc-partplan{position:relative}
+.lc-tap{display:none}
+@media (hover:none),(pointer:coarse){
+  .lc-partcard{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lc-tap{display:block;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 11px;border:1px solid rgba(234,231,224,.22);border-radius:99px;background:rgba(11,13,14,.72);font:400 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9C6BE;white-space:nowrap;pointer-events:none;opacity:calc(1 - var(--lc-open));transition:opacity .3s ease}
+  .lc-partcard.lc-seen .lc-tap{opacity:0}
+}
+/* Phone: the cards stack rather than sit side by side, each one sticking a
+   little lower than the last so the deck gathers under the header. */
+@media (max-width:760px){
+  .lc-partgrid{display:block;padding-bottom:14vh}
+  .lc-partgrid>.lc-partcard{position:sticky}
+  .lc-partgrid>.lc-partcard+.lc-partcard{margin-top:18px}
+  .lc-partgrid>.lc-partcard:nth-child(1){top:84px}
+  .lc-partgrid>.lc-partcard:nth-child(2){top:96px}
+  .lc-partgrid>.lc-partcard:nth-child(3){top:108px}
+  .lc-partgrid>.lc-partcard:nth-child(4){top:120px}
+  .lc-partgrid>.lc-partcard:nth-child(5){top:132px}
+}
+
+/* Telescopic. The leaves are linked, so they set off and land together, but
+   the middle one hangs back for the first third of the travel and then catches
+   up — that lag is the carrier picking it up, and it is the whole reason the
+   plan reads as telescopic rather than as one sliding slab. The delay is not
+   read off the switch, so the lag is there in both directions. */
+.lc-tele-lead{transform:translateX(calc(var(--lc-open) * -144px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-tele-mid{transform:translateX(calc(var(--lc-open) * -72px));transition:transform calc(var(--lc-dur) * .62) var(--lc-ease) calc(var(--lc-dur) * .38)}
+
+/* Sliding. One leaf, one track, handle and all. */
+.lc-pslide-leaf{transform:translateX(calc(var(--lc-open) * -102px));transition:transform var(--lc-dur) var(--lc-ease)}
+
+/* Bi-fold. Both halves use these two rules: the drawing holds the pair twice,
+   the second time mirrored, so one class folds all four leaves. The sweep
+   behind them opens from the centre out and is eased harder than the leaves,
+   which keeps it from running ahead of the fold. */
+.lc-bifold-a{transform:rotate(calc(var(--lc-open) * -79deg));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-trail)}
+.lc-bifold-b{transform:rotate(calc(var(--lc-open) * 158deg));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-trail)}
+.lc-bifold-gap{transform:scaleX(calc(var(--lc-open) * .809));transition:transform var(--lc-dur) cubic-bezier(.72,0,.26,1) var(--lc-trail)}
+
+/* Synchronised. Deliberately no stagger anywhere: the leaves and the gear at
+   the head of the run share one timing, which is the point of the mechanism. */
+.lc-sync-lead{transform:translateX(calc(var(--lc-open) * -144px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-sync-mid{transform:translateX(calc(var(--lc-open) * -72px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-sync-wheel{transform:rotate(calc(var(--lc-open) * -540deg));transition:transform var(--lc-dur) var(--lc-ease)}
+
+/* Shower cubicle. The screen slides and the water shows while it is open.
+   The drawing was authored the other way about — water behind a shut screen —
+   but that would have the card trickling away on its own in a page where
+   nothing else moves unless it is asked to, so the water is on the switch
+   with everything else. The two loops inside it, the run of the spray and the
+   ripple at the waste, are the only keyframes on the page that repeat, and
+   they are held to the open state for the same reason. */
+.lc-shower-door{transform:translateX(calc(var(--lc-open) * -78px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-shower-water{opacity:var(--lc-open);transition:opacity .3s ease var(--lc-lead)}
+.lc-shower-run{stroke-dasharray:.22 2;stroke-dashoffset:.22}
+.lc-shower-drop{transform:scale(0);opacity:0}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-shower-run{animation:lc-shower-run 2s linear infinite}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-shower-drop{animation:lc-shower-drop 2s linear infinite}
+@keyframes lc-shower-run{0%{stroke-dashoffset:.22}100%{stroke-dashoffset:-1}}
+@keyframes lc-shower-drop{0%{transform:scale(0);opacity:.9}70%,100%{transform:scale(1);opacity:0}}
+
+/* The arrows. One sweeps out with the leaves and one sweeps back as they
+   return. The closing one hangs off the card's resting rule, so it would play
+   once on page load for every card; .lc-seen, set by the script below the
+   first time a card is reached, holds it until that card has been opened. */
+.lc-tele-go,.lc-tele-back,.lc-pslide-go,.lc-pslide-back,.lc-sync-go1,.lc-sync-go2,.lc-sync-back1,.lc-sync-back2,.lc-shower-go,.lc-shower-back{opacity:0}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) :is(.lc-tele-go,.lc-pslide-go,.lc-sync-go1,.lc-sync-go2,.lc-shower-go){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) :is(.lc-tele-back,.lc-pslide-back,.lc-sync-back1,.lc-sync-back2,.lc-shower-back){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-tele-go{animation-name:lc-tele-go}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-pslide-go{animation-name:lc-pslide-go}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync-go1{animation-name:lc-sync-go1}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync-go2{animation-name:lc-sync-go2}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-shower-go{animation-name:lc-shower-go}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-tele-back{animation-name:lc-tele-back}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-pslide-back{animation-name:lc-pslide-back}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync-back1{animation-name:lc-sync-back1}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync-back2{animation-name:lc-sync-back2}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-shower-back{animation-name:lc-shower-back}
+@keyframes lc-tele-go{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-7.2px)}72%{opacity:1;transform:translateX(-30.4px)}100%{opacity:0;transform:translateX(-40px)}}
+@keyframes lc-tele-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(7.2px)}72%{opacity:1;transform:translateX(30.4px)}100%{opacity:0;transform:translateX(40px)}}
+@keyframes lc-pslide-go{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-6.12px)}72%{opacity:1;transform:translateX(-25.84px)}100%{opacity:0;transform:translateX(-34px)}}
+@keyframes lc-pslide-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(6.12px)}72%{opacity:1;transform:translateX(25.84px)}100%{opacity:0;transform:translateX(34px)}}
+@keyframes lc-shower-go{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-6.12px)}72%{opacity:1;transform:translateX(-25.84px)}100%{opacity:0;transform:translateX(-34px)}}
+@keyframes lc-shower-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(6.12px)}72%{opacity:1;transform:translateX(25.84px)}100%{opacity:0;transform:translateX(34px)}}
+@keyframes lc-sync-go1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-3.6px)}72%{opacity:1;transform:translateX(-15.2px)}100%{opacity:0;transform:translateX(-20px)}}
+@keyframes lc-sync-back1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(3.6px)}72%{opacity:1;transform:translateX(15.2px)}100%{opacity:0;transform:translateX(20px)}}
+@keyframes lc-sync-go2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-7.2px)}72%{opacity:1;transform:translateX(-30.4px)}100%{opacity:0;transform:translateX(-40px)}}
+@keyframes lc-sync-back2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(7.2px)}72%{opacity:1;transform:translateX(30.4px)}100%{opacity:0;transform:translateX(40px)}}
+</style>
+<script>
+(function () {
+  /* Two things CSS cannot hold on its own.
+     1. A card is marked .lc-seen the first time it is reached, which retires
+        its hint and releases the closing arrows. Those arrows hang off the
+        card's resting rule, so without this they would all sweep once on page
+        load. Set on the next frame, after :hover has landed, so the resting
+        rule cannot match for a frame on the way in.
+     2. A tap opens a card and a second tap shuts it, through .lc-tap-open.
+        Each card holds its own state, so opening one leaves the rest alone.
+
+     The tap is read from pointerdown and pointerup rather than from a click:
+     Safari on iOS does not deliver a click on a plain element like this one to
+     a listener on the document, so a delegated click never fired on an iPhone.
+     Reading pointerup also drops the tap delay, and checking it against the
+     pointerdown before it tells a tap apart from the start of a scroll.
+     Every name below is lower case on purpose: the page runtime rewrites any
+     camelCase word followed by "=" into an attribute name, inside scripts as
+     well, so a name of that shape would be mangled into something that will not
+     parse. */
+  /* The runtime mounts a second copy of this script into the head, so without
+     this guard everything below binds twice and a tap toggles the card twice,
+     which cancels itself out and looks like nothing happening at all. */
+  if (window.lcparts) return;
+  window.lcparts = 1;
+
+  var tapcard = null, tapx = 0, tapy = 0;
+
+  function cardof(e) {
+    var t = e.target;
+    return t && t.closest ? t.closest('.lc-partcard') : null;
+  }
+  function seen(card) {
+    if (!card || card.classList.contains('lc-seen')) return;
+    requestAnimationFrame(function () { card.classList.add('lc-seen'); });
+  }
+  function flip(card) {
+    if (!card) return;
+    card.classList.add('lc-seen');
+    card.classList.toggle('lc-tap-open');
+  }
+
+  document.addEventListener('focusin', function (e) { seen(cardof(e)); }, true);
+  /* Only a mouse arriving counts as reaching a card. A finger dragging the
+     page to scroll fires pointerover too, and that would retire the hint on a
+     card the reader never opened. */
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'mouse') seen(cardof(e));
+  }, true);
+
+  if (!window.PointerEvent) {
+    document.addEventListener('click', function (e) { flip(cardof(e)); });
+    return;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    tapcard = cardof(e);
+    tapx = e.clientX;
+    tapy = e.clientY;
+  }, true);
+  document.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var card = cardof(e);
+    var moved = Math.abs(e.clientX - tapx) > 10 || Math.abs(e.clientY - tapy) > 10;
+    if (card && card === tapcard && !moved) flip(card);
+    tapcard = null;
+  }, true);
+  document.addEventListener('pointercancel', function () { tapcard = null; }, true);
+})();
+</script>
+</helmet>
+<div style="background:#111315;color:#EAE7E0;overflow-x:clip">
+<dc-import name="SiteHeader" current="partitions" hint-size="100%,72px"></dc-import>
+<main>
+<section data-screen-label="Opening" style="position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#0c0d0e">
+  <img src="media/main-partitions.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+  <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,14,.92) 0%,rgba(12,13,14,.46) 38%,rgba(12,13,14,0) 72%)"></div>
+  <div style="position:relative;width:100%;max-width:calc(1360px + 2 * clamp(20px,5vw,64px));margin:0 auto;box-sizing:border-box;padding:140px clamp(20px,5vw,64px) clamp(44px,6vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#C9C6BE">P-01 · ALUMINIUM</span>
+      <h1 style="margin:0;font:300 clamp(46px,7.4vw,120px)/.92 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Partitions</h1>
+    </div>
+    <p style="margin:0;max-width:430px;font:400 clamp(16px,1.3vw,19px)/1.55 'Archivo',sans-serif">A room you can close without building a wall. Choose how it moves, then choose the glass.</p>
+  </div>
+</section>
+<section data-screen-label="How it moves" style="scroll-margin-top:72px;">
+  <div style="max-width:1360px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+    <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Five ways<br>to open</h2>
+    <p style="margin:0;max-width:420px;font:400 16px/1.6 'Archivo',sans-serif;color:#A8A59D">The opening and the room next to it usually decide this. Bring a plan and we will narrow it down.</p>
+  </div>
+  <div class="lc-partgrid">
+    <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
+      <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
+        <span class="lc-tap" aria-hidden="true">Tap to open</span>
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Telescopic partition, plan view" fill="none">
+<defs>
+<linearGradient id="lc-tele-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
+<clipPath id="lc-tele-c"><path d="M52 118H268V170H52Z"/></clipPath>
+</defs>
+<g clip-path="url(#lc-tele-c)"><g class="lc-tele-lead"><path d="M268 118H480V166H268Z" fill="url(#lc-tele-g)"/></g></g>
+<path d="M52 106H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".35"/>
+<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M52 130H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".35"/>
+<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
+<path d="M52 106H124" stroke="#EAE7E0" stroke-width="5"/>
+<g class="lc-tele-mid"><path d="M124 118H196" stroke="#EAE7E0" stroke-width="5"/></g>
+<g class="lc-tele-lead"><path d="M196 130H268" stroke="#EAE7E0" stroke-width="5"/></g>
+<path class="lc-tele-go" d="M212 150H152M162 144L152 150L162 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-tele-back" d="M112 150H172M162 144L172 150L162 156" stroke="#EAE7E0" stroke-width="2"/>
+</svg>
+      </div>
+      <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
+        <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8A59D">P-01</span>
+        <h3 style="margin:0;font:300 clamp(24px,2.3vw,34px)/1.05 'Archivo',sans-serif;font-stretch:114%">Telescopic</h3>
+        <p style="margin:0;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Two or three leaves ride on linked tracks, so they move together and stack in the width of one.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(234,231,224,.4);font:500 15px/1.5 'Archivo',sans-serif">For a wide opening with little wall to park against.</p>
+      </div>
+    </article>
+    <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
+      <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
+        <span class="lc-tap" aria-hidden="true">Tap to open</span>
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Sliding partition, plan view" fill="none">
+<defs>
+<linearGradient id="lc-pslide-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
+<clipPath id="lc-pslide-c"><path d="M52 118H268V170H52Z"/></clipPath>
+</defs>
+<g clip-path="url(#lc-pslide-c)"><g class="lc-pslide-leaf"><path d="M268 118H480V166H268Z" fill="url(#lc-pslide-g)"/></g></g>
+<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
+<path d="M52 112H166" stroke="#EAE7E0" stroke-width="5"/>
+<g class="lc-pslide-leaf"><path d="M154 124H268" stroke="#EAE7E0" stroke-width="5"/><path d="M245 126V131H259V126" stroke="#EAE7E0" stroke-width="2" stroke-linejoin="round"/></g>
+<path class="lc-pslide-go" d="M222 150H162M172 144L162 150L172 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-pslide-back" d="M128 150H188M178 144L188 150L178 156" stroke="#EAE7E0" stroke-width="2"/>
+</svg>
+      </div>
+      <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
+        <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8A59D">P-02</span>
+        <h3 style="margin:0;font:300 clamp(24px,2.3vw,34px)/1.05 'Archivo',sans-serif;font-stretch:114%">Sliding</h3>
+        <p style="margin:0;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">One leaf runs past the next on a top track. Nothing swings into the room.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(234,231,224,.4);font:500 15px/1.5 'Archivo',sans-serif">For everyday rooms where the floor has to stay clear.</p>
+      </div>
+    </article>
+    <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
+      <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
+        <span class="lc-tap" aria-hidden="true">Tap to open</span>
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Bi-fold partition, plan view" fill="none">
+<defs>
+<linearGradient id="lc-bifold-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(160 0)"><path class="lc-bifold-gap" d="M-108 118H108V166H-108Z" fill="url(#lc-bifold-g)"/></g>
+<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
+<g transform="translate(52 118)"><g class="lc-bifold-a"><path d="M0 0H54" stroke="#EAE7E0" stroke-width="5"/><g transform="translate(54 0)"><g class="lc-bifold-b"><circle r="2.5" fill="#EAE7E0"/><path d="M0 0H54" stroke="#EAE7E0" stroke-width="5"/></g></g></g></g>
+<g transform="matrix(-1 0 0 1 320 0)"><g transform="translate(52 118)"><g class="lc-bifold-a"><path d="M0 0H54" stroke="#EAE7E0" stroke-width="5"/><g transform="translate(54 0)"><g class="lc-bifold-b"><circle r="2.5" fill="#EAE7E0"/><path d="M0 0H54" stroke="#EAE7E0" stroke-width="5"/></g></g></g></g>
+</g>
+</svg>
+      </div>
+      <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
+        <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8A59D">P-03</span>
+        <h3 style="margin:0;font:300 clamp(24px,2.3vw,34px)/1.05 'Archivo',sans-serif;font-stretch:114%">Bi-fold</h3>
+        <p style="margin:0;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Leaves hinged in pairs fold back on themselves and clear almost the whole opening.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(234,231,224,.4);font:500 15px/1.5 'Archivo',sans-serif">For when you want the two rooms to become one.</p>
+      </div>
+    </article>
+    <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
+      <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
+        <span class="lc-tap" aria-hidden="true">Tap to open</span>
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Synchronised partition, plan view" fill="none">
+<defs>
+<linearGradient id="lc-sync-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
+<clipPath id="lc-sync-c"><path d="M52 118H268V170H52Z"/></clipPath>
+</defs>
+<g clip-path="url(#lc-sync-c)"><g class="lc-sync-lead"><path d="M268 118H480V166H268Z" fill="url(#lc-sync-g)"/></g></g>
+<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
+<path d="M57 82H275" stroke="#A8A59D" stroke-width="1.5" opacity=".7"/><g transform="translate(52 82)"><g class="lc-sync-wheel"><circle r="5" stroke="#A8A59D" stroke-width="1.5"/><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g><g transform="translate(280 82)"><g class="lc-sync-wheel"><circle r="5" stroke="#A8A59D" stroke-width="1.5"/><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g>
+<g><path d="M123 84V103" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="123" cy="82" r="2.5" fill="#EAE7E0"/><path d="M52 106H124" stroke="#EAE7E0" stroke-width="5"/></g>
+<g class="lc-sync-mid"><path d="M195 84V115" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="195" cy="82" r="2.5" fill="#EAE7E0"/><path d="M124 118H196" stroke="#EAE7E0" stroke-width="5"/></g>
+<g class="lc-sync-lead"><path d="M267 84V127" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="267" cy="82" r="2.5" fill="#EAE7E0"/><path d="M196 130H268" stroke="#EAE7E0" stroke-width="5"/><path d="M247 132V137H261V132" stroke="#EAE7E0" stroke-width="2" stroke-linejoin="round"/></g>
+<path class="lc-sync-go1" d="M172 148H136M146 142L136 148L146 154" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync-go2" d="M244 160H172M182 154L172 160L182 166" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync-back1" d="M114 148H150M140 142L150 148L140 154" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync-back2" d="M114 160H186M176 154L186 160L176 166" stroke="#EAE7E0" stroke-width="2"/>
+</svg>
+      </div>
+      <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
+        <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8A59D">P-04</span>
+        <h3 style="margin:0;font:300 clamp(24px,2.3vw,34px)/1.05 'Archivo',sans-serif;font-stretch:114%">Synchronised opening</h3>
+        <p style="margin:0;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Move one leaf and the rest follow, evenly spaced, from a single handle.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(234,231,224,.4);font:500 15px/1.5 'Archivo',sans-serif">For long runs that should stay square without being pushed one panel at a time.</p>
+      </div>
+    </article>
+    <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
+      <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
+        <span class="lc-tap" aria-hidden="true">Tap to open</span>
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Shower cubicle, plan view" fill="none">
+<defs>
+<linearGradient id="lc-shower-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
+<clipPath id="lc-shower-c"><path d="M52 118H264V170H52Z"/></clipPath>
+</defs>
+<g clip-path="url(#lc-shower-c)"><g class="lc-shower-door"><path d="M268 118H480V166H268Z" fill="url(#lc-shower-g)"/></g></g>
+<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M56 121V160H264V121" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/>
+<circle cx="160" cy="146" r="5" stroke="#A8A59D" stroke-width="1.5"/><circle cx="160" cy="146" r="1.5" fill="#A8A59D"/>
+<g class="lc-shower-water" stroke="#EAE7E0" stroke-width="1.5" stroke-linecap="round"><path class="lc-shower-run" style="animation-delay:-0s" pathLength="1" d="M70 130Q100 131 153 144"/><path class="lc-shower-run" style="animation-delay:-0.9s" pathLength="1" d="M250 131Q215 131 167 144"/><path class="lc-shower-run" style="animation-delay:-1.3s" pathLength="1" d="M84 152Q118 154 153 147"/><path class="lc-shower-run" style="animation-delay:-0.4s" pathLength="1" d="M240 153Q205 155 167 147"/><path class="lc-shower-run" style="animation-delay:-0.6s" pathLength="1" d="M118 130Q142 130 157 139"/><path class="lc-shower-run" style="animation-delay:-1.6s" pathLength="1" d="M204 130Q178 130 163 139"/><g transform="translate(92 141)"><circle class="lc-shower-drop" style="animation-delay:-0s" r="7"/></g><g transform="translate(128 146)"><circle class="lc-shower-drop" style="animation-delay:-0.7s" r="7"/></g><g transform="translate(196 142)"><circle class="lc-shower-drop" style="animation-delay:-1.2s" r="7"/></g><g transform="translate(228 144)"><circle class="lc-shower-drop" style="animation-delay:-0.35s" r="7"/></g><g transform="translate(108 134)"><circle class="lc-shower-drop" style="animation-delay:-1.5s" r="7"/></g><g transform="translate(180 133)"><circle class="lc-shower-drop" style="animation-delay:-1.8s" r="7"/></g></g>
+<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
+<path d="M52 112H150" stroke="#EAE7E0" stroke-width="5"/>
+<path d="M146 117H157" stroke="#5b6266" stroke-width="7"/>
+<g class="lc-shower-door"><path d="M150 124H268" stroke="#EAE7E0" stroke-width="5"/><path d="M242 121V116H256V121" stroke="#EAE7E0" stroke-width="2" stroke-linejoin="round"/></g>
+<path class="lc-shower-go" d="M232 98H172M182 92L172 98L182 104" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-shower-back" d="M138 98H198M188 92L198 98L188 104" stroke="#EAE7E0" stroke-width="2"/>
+</svg>
+      </div>
+      <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
+        <span style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8A59D">P-05</span>
+        <h3 style="margin:0;font:300 clamp(24px,2.3vw,34px)/1.05 'Archivo',sans-serif;font-stretch:114%">Shower cubicles</h3>
+        <p style="margin:0;font:400 16px/1.5 'Archivo',sans-serif;color:#C9C6BE">Toughened glass on slim aluminium, sealed and drained so the water stays on its side.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(234,231,224,.4);font:500 15px/1.5 'Archivo',sans-serif">For a bath that reads as one surface, not a box in the corner.</p>
+      </div>
+    </article>
+  </div>
+  </div>
+</section>
+<section data-screen-label="Settle early" style="scroll-margin-top:72px;background:#000000;color:#EAE7E0">
+  <div style="max-width:1360px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px clamp(32px,5vw,88px);align-items:start">
+  <h2 style="margin:0;font:300 clamp(36px,4.4vw,68px)/1 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.02em;text-transform:uppercase">Settle these<br>early</h2>
+  <div style="border-top:2px solid #EAE7E0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 32px;padding:26px 0;border-bottom:1px solid rgba(234,231,224,.18);align-items:baseline">
+      <h3 style="margin:0;font:400 clamp(20px,1.8vw,26px)/1.2 'Archivo',sans-serif;font-stretch:110%">The floor</h3>
+      <span style="font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Whether the track sits in the screed or on top of it. Decide before the floor is laid.</span>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 32px;padding:26px 0;border-bottom:1px solid rgba(234,231,224,.18);align-items:baseline">
+      <h3 style="margin:0;font:400 clamp(20px,1.8vw,26px)/1.2 'Archivo',sans-serif;font-stretch:110%">Headroom</h3>
+      <span style="font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">A top track needs a solid beam or a false ceiling deep enough to hide it.</span>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 32px;padding:26px 0;border-bottom:1px solid rgba(234,231,224,.18);align-items:baseline">
+      <h3 style="margin:0;font:400 clamp(20px,1.8vw,26px)/1.2 'Archivo',sans-serif;font-stretch:110%">The glass</h3>
+      <span style="font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Clear, fabric, fluted or frosted, chosen per leaf. Toughened everywhere people walk.</span>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 32px;padding:26px 0;border-bottom:1px solid rgba(234,231,224,.18);align-items:baseline">
+      <h3 style="margin:0;font:400 clamp(20px,1.8vw,26px)/1.2 'Archivo',sans-serif;font-stretch:110%">Handles and locks</h3>
+      <span style="font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">Flush pulls on a sliding leaf, a lever where the partition has to latch.</span>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 32px;padding:26px 0;border-bottom:1px solid rgba(234,231,224,.18);align-items:baseline">
+      <h3 style="margin:0;font:400 clamp(20px,1.8vw,26px)/1.2 'Archivo',sans-serif;font-stretch:110%">Water</h3>
+      <span style="font:400 16px/1.55 'Archivo',sans-serif;color:#C9C6BE">In a shower, the fall of the floor and where the drain sits decide the seal.</span>
+      
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+<a class="lc-nextlink" href="Interior%20Glass.dc.html" style="display:block;border-top:1px solid rgba(234,231,224,.16);background:#0c0d0e" style-hover="background:#16191b">
+  <span style="max-width:calc(1360px + 2 * clamp(20px,5vw,64px));margin:0 auto;box-sizing:border-box;padding:44px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:400 15px/1.3 'Archivo',sans-serif;color:#A8A59D">Next</span><span style="font:300 clamp(28px,3.4vw,52px)/1 'Archivo',sans-serif;font-stretch:114%">Interior glass →</span></span>
+</a>
+</main>
+<dc-import name="SiteFooter" cta="{{ true }}" hint-size="100%,600px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const GLASS = [
+  { name: 'Fabric', css: 'backdrop-filter:blur(7px) brightness(1.06);-webkit-backdrop-filter:blur(7px) brightness(1.06);background:repeating-linear-gradient(0deg,rgba(234,231,224,.16) 0 1px,rgba(234,231,224,.05) 1px 3px),repeating-linear-gradient(90deg,rgba(234,231,224,.16) 0 1px,rgba(234,231,224,.05) 1px 3px),rgba(234,231,224,.12)', text: 'Fabric lays a woven texture inside the glass. Shapes go quiet and the light stays warm, so it suits a wall you look at as much as through.' },
+  { name: 'Fluted', css: 'backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,rgba(255,255,255,.03) 6px,rgba(0,0,0,.24) 11px,rgba(255,255,255,.2) 13px)', text: 'Fluted breaks a person into soft vertical bands. You can tell someone is there, but not what they are doing.' },
+  { name: 'Frosted', css: 'backdrop-filter:blur(16px) brightness(1.12);-webkit-backdrop-filter:blur(16px) brightness(1.12);background:rgba(234,231,224,.2)', text: 'Frosted leaves light and colour, and very little shape. The most private of the four.' },
+  { name: 'Clear glass', css: 'background:transparent', text: 'Clear hides nothing. Choose it when you want one large space that simply sounds and smells like two.' }
+];
+class Component extends DCLogic {
+  state = { i: 1 };
+  renderVals(){
+    const i = this.state.i;
+    return { glass: GLASS[i].css, text: GLASS[i].text,
+      opts: GLASS.map((g, n) => ({ name: g.name, on: n === i, pick: () => this.setState({ i: n }), bg: n === i ? '#EAE7E0' : 'transparent', ink: n === i ? '#111315' : '#EAE7E0' })) };
+  }
+}
+</script>
+</body>
+</html>
