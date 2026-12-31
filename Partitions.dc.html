@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <title>Partitions | Lucasta</title>
-<meta name="description" content="Framed glass partitions, interior glass doors, and clear, frosted and fluted glass compared.">
+<meta name="description" content="Telescopic, sliding, bi-fold, synchronised and shower partitions in slim aluminium, and the glass that goes in them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -115,11 +115,15 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 .lc-bifold-b{transform:rotate(calc(var(--lc-open) * 158deg));transition:transform var(--lc-dur) var(--lc-ease) var(--lc-trail)}
 .lc-bifold-gap{transform:scaleX(calc(var(--lc-open) * .809));transition:transform var(--lc-dur) cubic-bezier(.72,0,.26,1) var(--lc-trail)}
 
-/* Synchronised. Deliberately no stagger anywhere: the leaves and the gear at
-   the head of the run share one timing, which is the point of the mechanism. */
-.lc-sync-lead{transform:translateX(calc(var(--lc-open) * -144px));transition:transform var(--lc-dur) var(--lc-ease)}
-.lc-sync-mid{transform:translateX(calc(var(--lc-open) * -72px));transition:transform var(--lc-dur) var(--lc-ease)}
-.lc-sync-wheel{transform:rotate(calc(var(--lc-open) * -540deg));transition:transform var(--lc-dur) var(--lc-ease)}
+/* Synchronised. Four panels parting at the centre, drawn once and mirrored.
+   The inner pair travels twice as far as the outer, which is what keeps the
+   leaves evenly spaced the whole way across instead of bunching. Deliberately
+   no stagger anywhere: leaves, gears and the opening between them share one
+   timing, which is the point of the mechanism. */
+.lc-sync4-outer{transform:translateX(calc(var(--lc-open) * -46px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-sync4-inner{transform:translateX(calc(var(--lc-open) * -92px));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-sync4-wheel{transform:rotate(calc(var(--lc-open) * -360deg));transition:transform var(--lc-dur) var(--lc-ease)}
+.lc-sync4-gap{transform:scaleX(var(--lc-open));transition:transform var(--lc-dur) var(--lc-ease)}
 
 /* Shower cubicle. The screen slides and the water shows while it is open.
    The drawing was authored the other way about — water behind a shut screen —
@@ -141,18 +145,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
    return. The closing one hangs off the card's resting rule, so it would play
    once on page load for every card; .lc-seen, set by the script below the
    first time a card is reached, holds it until that card has been opened. */
-.lc-tele-go,.lc-tele-back,.lc-pslide-go,.lc-pslide-back,.lc-sync-go1,.lc-sync-go2,.lc-sync-back1,.lc-sync-back2,.lc-shower-go,.lc-shower-back{opacity:0}
-:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) :is(.lc-tele-go,.lc-pslide-go,.lc-sync-go1,.lc-sync-go2,.lc-shower-go){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
-.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) :is(.lc-tele-back,.lc-pslide-back,.lc-sync-back1,.lc-sync-back2,.lc-shower-back){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
+.lc-tele-go,.lc-tele-back,.lc-pslide-go,.lc-pslide-back,.lc-sync4-go1,.lc-sync4-go2,.lc-sync4-back1,.lc-sync4-back2,.lc-shower-go,.lc-shower-back{opacity:0}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) :is(.lc-tele-go,.lc-pslide-go,.lc-sync4-go1,.lc-sync4-go2,.lc-shower-go){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) :is(.lc-tele-back,.lc-pslide-back,.lc-sync4-back1,.lc-sync4-back2,.lc-shower-back){animation-duration:calc(var(--lc-dur) + var(--lc-stg));animation-timing-function:ease-out;animation-fill-mode:both}
 :is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-tele-go{animation-name:lc-tele-go}
 :is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-pslide-go{animation-name:lc-pslide-go}
-:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync-go1{animation-name:lc-sync-go1}
-:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync-go2{animation-name:lc-sync-go2}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync4-go1{animation-name:lc-sync4-go1}
+:is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-sync4-go2{animation-name:lc-sync4-go2}
 :is(.lc-partcard:hover,.lc-partcard:focus-within,.lc-partcard.lc-tap-open) .lc-shower-go{animation-name:lc-shower-go}
 .lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-tele-back{animation-name:lc-tele-back}
 .lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-pslide-back{animation-name:lc-pslide-back}
-.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync-back1{animation-name:lc-sync-back1}
-.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync-back2{animation-name:lc-sync-back2}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync4-back1{animation-name:lc-sync4-back1}
+.lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-sync4-back2{animation-name:lc-sync4-back2}
 .lc-partcard.lc-seen:not(:hover):not(:focus-within):not(.lc-tap-open) .lc-shower-back{animation-name:lc-shower-back}
 @keyframes lc-tele-go{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-7.2px)}72%{opacity:1;transform:translateX(-30.4px)}100%{opacity:0;transform:translateX(-40px)}}
 @keyframes lc-tele-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(7.2px)}72%{opacity:1;transform:translateX(30.4px)}100%{opacity:0;transform:translateX(40px)}}
@@ -160,10 +164,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 @keyframes lc-pslide-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(6.12px)}72%{opacity:1;transform:translateX(25.84px)}100%{opacity:0;transform:translateX(34px)}}
 @keyframes lc-shower-go{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-6.12px)}72%{opacity:1;transform:translateX(-25.84px)}100%{opacity:0;transform:translateX(-34px)}}
 @keyframes lc-shower-back{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(6.12px)}72%{opacity:1;transform:translateX(25.84px)}100%{opacity:0;transform:translateX(34px)}}
-@keyframes lc-sync-go1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-3.6px)}72%{opacity:1;transform:translateX(-15.2px)}100%{opacity:0;transform:translateX(-20px)}}
-@keyframes lc-sync-back1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(3.6px)}72%{opacity:1;transform:translateX(15.2px)}100%{opacity:0;transform:translateX(20px)}}
-@keyframes lc-sync-go2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-7.2px)}72%{opacity:1;transform:translateX(-30.4px)}100%{opacity:0;transform:translateX(-40px)}}
-@keyframes lc-sync-back2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(7.2px)}72%{opacity:1;transform:translateX(30.4px)}100%{opacity:0;transform:translateX(40px)}}
+@keyframes lc-sync4-go1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-3.24px)}72%{opacity:1;transform:translateX(-13.68px)}100%{opacity:0;transform:translateX(-18px)}}
+@keyframes lc-sync4-back1{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(3.24px)}72%{opacity:1;transform:translateX(13.68px)}100%{opacity:0;transform:translateX(18px)}}
+@keyframes lc-sync4-go2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(-6.48px)}72%{opacity:1;transform:translateX(-27.36px)}100%{opacity:0;transform:translateX(-36px)}}
+@keyframes lc-sync4-back2{0%{opacity:0;transform:translateX(0)}22%{opacity:1;transform:translateX(6.48px)}72%{opacity:1;transform:translateX(27.36px)}100%{opacity:0;transform:translateX(36px)}}
 </style>
 <script>
 (function () {
@@ -333,22 +337,27 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
     <article class="lc-partcard" style="background:#16191b;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3b4044">
       <div class="lc-partplan" style="padding:26px 24px;background:#121517;border-bottom:1px solid #3b4044">
         <span class="lc-tap" aria-hidden="true">Tap to open</span>
-        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Synchronised partition, plan view" fill="none">
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" viewBox="0 0 320 170" role="img" aria-label="Synchronised partition, four panels, plan view" fill="none">
 <defs>
-<linearGradient id="lc-sync-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
-<clipPath id="lc-sync-c"><path d="M52 118H268V170H52Z"/></clipPath>
+<linearGradient id="lc-sync4-g" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="166"><stop stop-color="#EAE7E0" stop-opacity=".2"/><stop offset="1" stop-color="#EAE7E0" stop-opacity="0"/></linearGradient>
 </defs>
-<g clip-path="url(#lc-sync-c)"><g class="lc-sync-lead"><path d="M268 118H480V166H268Z" fill="url(#lc-sync-g)"/></g></g>
-<path d="M52 118H268" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
-<path d="M10 118H50M270 118H310" stroke="#5b6266" stroke-width="10"/>
-<path d="M57 82H275" stroke="#A8A59D" stroke-width="1.5" opacity=".7"/><g transform="translate(52 82)"><g class="lc-sync-wheel"><circle r="5" stroke="#A8A59D" stroke-width="1.5"/><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g><g transform="translate(280 82)"><g class="lc-sync-wheel"><circle r="5" stroke="#A8A59D" stroke-width="1.5"/><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g>
-<g><path d="M123 84V103" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="123" cy="82" r="2.5" fill="#EAE7E0"/><path d="M52 106H124" stroke="#EAE7E0" stroke-width="5"/></g>
-<g class="lc-sync-mid"><path d="M195 84V115" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="195" cy="82" r="2.5" fill="#EAE7E0"/><path d="M124 118H196" stroke="#EAE7E0" stroke-width="5"/></g>
-<g class="lc-sync-lead"><path d="M267 84V127" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="267" cy="82" r="2.5" fill="#EAE7E0"/><path d="M196 130H268" stroke="#EAE7E0" stroke-width="5"/><path d="M247 132V137H261V132" stroke="#EAE7E0" stroke-width="2" stroke-linejoin="round"/></g>
-<path class="lc-sync-go1" d="M172 148H136M146 142L136 148L146 154" stroke="#EAE7E0" stroke-width="2"/>
-<path class="lc-sync-go2" d="M244 160H172M182 154L172 160L182 166" stroke="#EAE7E0" stroke-width="2"/>
-<path class="lc-sync-back1" d="M114 148H150M140 142L150 148L140 154" stroke="#EAE7E0" stroke-width="2"/>
-<path class="lc-sync-back2" d="M114 160H186M176 154L186 160L176 166" stroke="#EAE7E0" stroke-width="2"/>
+<g transform="translate(160 0)"><path class="lc-sync4-gap" d="M-92 118H92V166H-92Z" fill="url(#lc-sync4-g)"/></g>
+<path d="M68 118H252" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+<rect x="47" y="75" width="226" height="10" rx="5" stroke="#A8A59D" stroke-width="1.5" opacity=".7"/><g transform="translate(52 80)"><g class="lc-sync4-wheel"><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g><g transform="translate(268 80)"><g class="lc-sync4-wheel"><path d="M-5 0H5" stroke="#A8A59D" stroke-width="1.5"/></g></g>
+<g class="lc-sync4-outer"><path d="M111 78V125" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="111" cy="75" r="2.5" fill="#EAE7E0"/></g><g class="lc-sync4-inner"><path d="M157 78V133" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="157" cy="75" r="2.5" fill="#EAE7E0"/></g>
+<g transform="matrix(-1 0 0 1 320 0)"><g class="lc-sync4-outer"><path d="M111 88V125" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="111" cy="85" r="2.5" fill="#EAE7E0"/></g><g class="lc-sync4-inner"><path d="M157 88V133" stroke="#A8A59D" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="157" cy="85" r="2.5" fill="#EAE7E0"/></g></g>
+<path d="M6 118H66M254 118H314" stroke="#5b6266" stroke-width="10"/>
+<g class="lc-sync4-outer"><path d="M68 127H114" stroke="#EAE7E0" stroke-width="5"/></g><g class="lc-sync4-inner"><path d="M114 135H160" stroke="#EAE7E0" stroke-width="5"/></g>
+<g transform="matrix(-1 0 0 1 320 0)"><g class="lc-sync4-outer"><path d="M68 127H114" stroke="#EAE7E0" stroke-width="5"/></g><g class="lc-sync4-inner"><path d="M114 135H160" stroke="#EAE7E0" stroke-width="5"/><path d="M141 137V142H155V137" stroke="#EAE7E0" stroke-width="2" stroke-linejoin="round"/></g></g>
+<path class="lc-sync4-go1" d="M104 150H76M86 144L76 150L86 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-go2" d="M150 162H94M104 156L94 162L104 168" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-back1" d="M58 150H86M76 144L86 150L76 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-back2" d="M58 162H114M104 156L114 162L104 168" stroke="#EAE7E0" stroke-width="2"/>
+<g transform="matrix(-1 0 0 1 320 0)"><path class="lc-sync4-go1" d="M104 150H76M86 144L76 150L86 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-go2" d="M150 162H94M104 156L94 162L104 168" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-back1" d="M58 150H86M76 144L86 150L76 156" stroke="#EAE7E0" stroke-width="2"/>
+<path class="lc-sync4-back2" d="M58 162H114M104 156L114 162L104 168" stroke="#EAE7E0" stroke-width="2"/>
+</g>
 </svg>
       </div>
       <div style="padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1">
@@ -424,7 +433,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
   </div>
 </section>
 <a class="lc-nextlink" href="Interior%20Glass.dc.html" style="display:block;border-top:1px solid rgba(234,231,224,.16);background:#0c0d0e" style-hover="background:#16191b">
-  <span style="max-width:calc(1360px + 2 * clamp(20px,5vw,64px));margin:0 auto;box-sizing:border-box;padding:44px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:400 15px/1.3 'Archivo',sans-serif;color:#A8A59D">Next</span><span style="font:300 clamp(28px,3.4vw,52px)/1 'Archivo',sans-serif;font-stretch:114%">Interior glass →</span></span>
+  <span style="max-width:calc(1360px + 2 * clamp(20px,5vw,64px));margin:0 auto;box-sizing:border-box;padding:44px clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:400 15px/1.3 'Archivo',sans-serif;color:#A8A59D">Next</span><span style="font:300 clamp(28px,3.4vw,52px)/1 'Archivo',sans-serif;font-stretch:114%">Glass →</span></span>
 </a>
 </main>
 <dc-import name="SiteFooter" cta="{{ true }}" hint-size="100%,600px"></dc-import>

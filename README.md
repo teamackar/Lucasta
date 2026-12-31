@@ -18,7 +18,7 @@ variant pages that came with the export have been removed.
 - `Facades and Railings.dc.html`
 - `Home.dc.html`
 - `How It Works.dc.html`
-- `Interior Glass.dc.html`
+- `Interior Glass.dc.html` — titled "Glass" on the site
 - `Partitions.dc.html`
 - `Performance.dc.html`
 - `Windows.dc.html`
