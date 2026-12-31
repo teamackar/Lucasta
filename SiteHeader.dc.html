@@ -47,7 +47,7 @@
 </style></helmet>
 <header style="position:fixed;top:0;left:0;right:0;z-index:60;color:#EAE7E0;background:{{ bg }};transition:background .3s">
   <div style="height:72px;padding:0 clamp(20px,3.4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:24px">
-    <a class="lc-logo" href="Home.dc.html" aria-label="Lucasta home" style="flex:none;font:500 15px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:.38em">LUCASTA</a>
+    <a class="lc-logo" href="Home.dc.html" aria-label="Lucasta home" style="flex:none;display:flex;align-items:center;text-decoration:none"><img src="media/lucasta-wordmark.png" alt="" width="640" height="119" style="display:block;width:min(156px,calc(100vw - 250px));height:auto"></a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
       <nav aria-label="Main" style="display:flex;align-items:center;gap:26px;margin-left:auto">
         <sc-for list="{{ links }}" as="n" hint-placeholder-count="8">

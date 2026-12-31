@@ -63,9 +63,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 .lc-qstep{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A59D}
 .lc-qdots{display:flex;gap:6px}
 .lc-qdots i{width:7px;height:7px;background:rgba(234,231,224,.22);transition:background .25s ease}
-/* The glass step is skipped for most people, so the run of dots is no longer a
-   fixed length and a chain of nth-child rules cannot describe it. The script
-   marks them: .on for reached, .off for a step this answer never visits. */
+/* The script marks the dots rather than a chain of nth-child rules, so a step
+   can be added or made conditional without touching this stylesheet: .on for
+   reached, .off for a step this answer never visits. */
 .lc-qdots i.on{background:#EAE7E0}
 .lc-qdots i.off{display:none}
 .lc-qpane{display:none}
@@ -73,8 +73,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 .lc-quiz[data-step="2"] .lc-qpane[data-n="2"],
 .lc-quiz[data-step="3"] .lc-qpane[data-n="3"],
 .lc-quiz[data-step="4"] .lc-qpane[data-n="4"],
-.lc-quiz[data-step="5"] .lc-qpane[data-n="5"],
-.lc-quiz[data-step="6"] .lc-qpane[data-n="6"]{display:block}
+.lc-quiz[data-step="5"] .lc-qpane[data-n="5"]{display:block}
 .lc-qtitle{margin:0;font:300 clamp(28px,3.2vw,44px)/1.05 'Archivo',sans-serif;font-stretch:114%;letter-spacing:-.015em}
 .lc-qsub{margin:10px 0 24px;font:400 16px/1.55 'Archivo',sans-serif;color:#A8A59D}
 .lc-qopts{display:flex;flex-direction:column;gap:10px}
@@ -121,19 +120,18 @@ textarea.lc-input{resize:vertical;min-height:88px}
   var at = 1;
   var said = {};
 
-  /* The glass step applies only to someone who said Glass on the first step, so
-     the questionnaire is a list of panes with a test beside them rather than a
-     straight count. Everything downstream reads this: which pane comes next,
-     what "of 05" says, and how many dots are drawn. Add a step by adding a row.
+  /* The questionnaire is a list of panes rather than a straight count, so a step
+     can carry a `when` test and be skipped. Everything downstream reads this:
+     which pane comes next, what "of 05" says, and how many dots are drawn. Add a
+     step by adding a row, and a conditional one by giving it a `when`.
      Every name here is lower case on purpose: the runtime rewrites a camelCase
      word followed by "=" into an attribute name, inside scripts as well. */
   var flow = [
     { n: 1 },
-    { n: 2, when: function () { return said.planning === 'Glass'; } },
+    { n: 2 },
     { n: 3 },
     { n: 4 },
-    { n: 5 },
-    { n: 6 }
+    { n: 5 }
   ];
 
   function live() {
@@ -152,14 +150,13 @@ textarea.lc-input{resize:vertical;min-height:88px}
     if (!q) return;
     var list = live();
     var pos = list.indexOf(at);
-    /* The step we are on can fall out of the flow underneath us: going back and
-       changing Glass to something else retires the glass pane while it is the
+    /* A step with a `when` can fall out of the flow underneath us while it is the
        one on screen. Land on the first step rather than show nothing. */
     if (pos < 0) { at = list[0]; pos = 0; }
     if (q.getAttribute('data-step') !== String(at)) q.setAttribute('data-step', String(at));
     var now = q.querySelector('.lc-qnow');
-    /* Counted by position in the flow, not by pane number, so skipping the
-       glass step does not leave a gap in "Step 03 of 05". */
+    /* Counted by position in the flow, not by pane number, so a skipped step
+       does not leave a gap in "Step 03 of 05". */
     var label = pad(pos + 1);
     /* Only write when it differs: the observer below watches childList, and
        rewriting the same text would otherwise wake it every frame. */
@@ -201,10 +198,6 @@ textarea.lc-input{resize:vertical;min-height:88px}
     if (opt) {
       var field = opt.getAttribute('data-field');
       said[field] = opt.getAttribute('data-value');
-      /* Someone who picks Glass, answers the glass step, then goes back and
-         picks Partitions would otherwise carry that answer into the email for a
-         job it has nothing to do with. */
-      if (field === 'planning' && said.planning !== 'Glass') delete said.glass;
       go(1);
       return;
     }
@@ -225,7 +218,6 @@ textarea.lc-input{resize:vertical;min-height:88px}
                  'Phone: ' + val('phone'),
                  '',
                  'Planning: ' + (said.planning || '-')];
-    if (said.glass) lines.push('Glass: ' + said.glass);
     lines.push('Stage: ' + (said.stage || '-'),
                'Openings: ' + (said.count || '-'),
                'Nearest showroom: ' + (said.showroom || '-'));
@@ -291,7 +283,7 @@ textarea.lc-input{resize:vertical;min-height:88px}
     <div class="lc-quiz" id="lc-quiz" data-step="1">
       <div class="lc-qhead">
         <span class="lc-qstep">Step <span class="lc-qnow">01</span> of <span class="lc-qtot">05</span></span>
-        <span class="lc-qdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lc-qdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="lc-qpane" data-n="1">
         <h3 class="lc-qtitle">What are you planning?</h3>
@@ -303,18 +295,7 @@ textarea.lc-input{resize:vertical;min-height:88px}
           <button class="lc-qopt" type="button" data-field="planning" data-value="Glass" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Glass</span></button>
         </div>
       </div>
-      <!-- Reached only by someone who picked Glass above; the script decides. -->
       <div class="lc-qpane" data-n="2">
-        <h3 class="lc-qtitle">Which glass?</h3>
-        <p class="lc-qsub">Choose what you want to hear. And what you would rather not.</p>
-        <div class="lc-qopts">
-          <button class="lc-qopt" type="button" data-field="glass" data-value="DGU" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">1</span><span>Double glazed (DGU)</span></button>
-          <button class="lc-qopt" type="button" data-field="glass" data-value="Laminated safety glass" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">2</span><span>Laminated safety glass</span></button>
-          <button class="lc-qopt" type="button" data-field="glass" data-value="Toughened glass" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">3</span><span>Toughened glass</span></button>
-          <button class="lc-qopt" type="button" data-field="glass" data-value="Not sure yet" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Not sure yet</span></button>
-        </div>
-      </div>
-      <div class="lc-qpane" data-n="3">
         <h3 class="lc-qtitle">How far along is it?</h3>
         <p class="lc-qsub">It tells us whether to talk sizes or ideas.</p>
         <div class="lc-qopts">
@@ -324,7 +305,7 @@ textarea.lc-input{resize:vertical;min-height:88px}
           <button class="lc-qopt" type="button" data-field="stage" data-value="Only after prices" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Only after prices</span></button>
         </div>
       </div>
-      <div class="lc-qpane" data-n="4">
+      <div class="lc-qpane" data-n="3">
         <h3 class="lc-qtitle">How many openings?</h3>
         <p class="lc-qsub">A rough count is enough.</p>
         <div class="lc-qopts">
@@ -334,7 +315,7 @@ textarea.lc-input{resize:vertical;min-height:88px}
           <button class="lc-qopt" type="button" data-field="count" data-value="More than forty" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>More than forty</span></button>
         </div>
       </div>
-      <div class="lc-qpane" data-n="5">
+      <div class="lc-qpane" data-n="4">
         <h3 class="lc-qtitle">Which showroom is nearest?</h3>
         <p class="lc-qsub">We will put you with the team that covers it.</p>
         <div class="lc-qopts">
@@ -344,7 +325,7 @@ textarea.lc-input{resize:vertical;min-height:88px}
           <button class="lc-qopt" type="button" data-field="showroom" data-value="Somewhere else" aria-pressed="false"><span class="lc-qnum" aria-hidden="true">4</span><span>Somewhere else</span></button>
         </div>
       </div>
-      <div class="lc-qpane" data-n="6">
+      <div class="lc-qpane" data-n="5">
         <h3 class="lc-qtitle">Where should we call you?</h3>
         <p class="lc-qsub">Photos and rough sizes can follow on the call.</p>
         <!-- required="required", not required="": the runtime turns attributes
